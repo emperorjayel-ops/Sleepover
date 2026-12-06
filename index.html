@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#17100d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sleep Over">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<title>Sleep Over | Vacation Rentals &amp; Smoker-Friendly Stays — Book with Bitcoin</title>
+<meta name="description" content="Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit — add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin." />
+<style>
+:root{
+  --bg:#17100d; --bg2:#211610; --card:#2a1c14; --card2:#37261a;
+  --ivory:#faf5ec; --ivory2:#f3ead9; --paper:#fffdf8;
+  --ink:#fff6ec; --inkd:#2a1c10; --muted:#d8bfa9; --mutedd:#7a6753; --faint:#a98d76;
+  --amber:#ffb347; --coral:#ff7a59; --rose:#ff5d8f; --gold:#d9ab5e; --gold2:#b98a3e;
+  --grad:linear-gradient(120deg,#ffb347,#ff7a59 55%,#ff5d8f);
+  --goldgrad:linear-gradient(120deg,#e8c887,#d9ab5e 50%,#b98a3e);
+  --line:rgba(255,196,140,.18); --lined:rgba(90,60,20,.16);
+  --ok:#7be0a3; --bad:#ff8a8a;
+  --r:22px; --shadow:0 24px 60px rgba(0,0,0,.5); --shadowl:0 18px 44px rgba(90,55,10,.16);
+  --serif:"Playfair Display","Didot","Bodoni MT",Georgia,"Times New Roman",serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 620px at 85% -10%,rgba(255,122,89,.20),transparent 60%),radial-gradient(900px 520px at -10% 20%,rgba(217,171,94,.14),transparent 55%),var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--amber);text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:#1d130d;border:1px solid var(--line);border-radius:12px;padding:.72rem .85rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+label{font-size:.82rem;color:var(--muted);display:block;margin-bottom:.3rem;font-weight:600;letter-spacing:.02em}
+.wrap{max-width:1220px;margin:0 auto;padding:0 18px 80px;flex:1 1 auto;width:100%;min-width:0}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+h1{font-size:2.1rem;line-height:1.15}
+h2{font-size:1.5rem;margin-bottom:.4rem}
+.lede{color:var(--muted);max-width:64ch}
+.kicker{text-transform:uppercase;letter-spacing:.28em;font-size:.7rem;color:var(--gold);font-weight:700;margin-bottom:.5rem}
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(23,16,13,.86);border-bottom:1px solid var(--line)}
+.hbar{max-width:1280px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.32rem;color:var(--ink)}
+.logo .mark{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,122,89,.4);flex:none}
+.logo .mark svg{width:26px;height:26px}
+.logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.tabs{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap}
+nav.tabs a{background:transparent;border:1px solid var(--line);color:var(--muted);padding:.55rem 1rem;border-radius:999px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;font-size:.92rem}
+nav.tabs a.on{background:var(--grad);color:#2a1503;border-color:transparent}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a.on:hover{color:#2a1503}
+.hero{padding:44px 0 8px}
+.hero h1{font-size:2.7rem;max-width:18ch}
+.hero h1 em{font-style:italic;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.searchbar{margin:26px 0 6px;background:rgba(255,246,236,.06);border:1px solid var(--line);border-radius:999px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;box-shadow:var(--shadow)}
+.searchbar .seg{flex:1 1 150px;padding:.35rem .9rem;border-radius:999px}
+.searchbar label{margin:0;font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold)}
+.searchbar input{background:transparent;border:none;padding:.1rem 0;color:var(--ink)}
+.searchbar input:focus{outline:none}
+.searchbar .seg:focus-within{background:rgba(255,179,71,.08)}
+.btn{background:var(--grad);color:#2a1503;border:none;font-weight:800;padding:.85rem 1.5rem;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;gap:.5rem;justify-content:center;box-shadow:0 10px 26px rgba(255,122,89,.28)}
+.btn:hover{filter:brightness(1.06)}
+.btn.gold{background:var(--goldgrad);color:#2a1c05;box-shadow:0 10px 26px rgba(217,171,94,.25)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:.5rem 1rem;min-height:40px;font-size:.9rem}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:rgba(255,246,236,.04);color:var(--muted);border-radius:999px;padding:.55rem 1.05rem;font-weight:700;min-height:44px;display:inline-flex;align-items:center;font-size:.92rem}
+.chip.on{background:var(--ivory);color:var(--inkd);border-color:var(--ivory)}
+.chip.smoke{border-color:rgba(217,171,94,.55);color:var(--gold)}
+.chip.smoke.on{background:var(--goldgrad);color:#2a1c05;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:26px 20px;margin-top:18px}
+.lcard{display:block;color:var(--ink);position:relative}
+.lcard .photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .35s ease}
+.lcard:hover .photo{transform:translateY(-3px)}
+.lcard .photo .scene{position:absolute;inset:0}
+.lcard .photo .scene svg{width:100%;height:100%;display:block}
+.heart{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(20,12,8,.45);display:grid;place-items:center;z-index:3}
+.heart svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2}
+.heart.on svg{fill:#ff5d8f;stroke:#ff5d8f}
+.badgerow{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;z-index:3;align-items:flex-start}
+.bdg{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .6rem;border-radius:999px;background:rgba(250,245,236,.94);color:#2a1c10}
+.bdg.smoke{background:var(--goldgrad);color:#2a1c05}
+.bdg.sample{background:rgba(20,12,8,.62);color:#f3ead9}
+.lcard .body{padding:12px 4px 0}
+.lcard .trow{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lcard .title{font-weight:700;font-size:1.02rem}
+.lcard .rate{font-size:.9rem;color:var(--gold);white-space:nowrap}
+.lcard .sub{color:var(--faint);font-size:.92rem}
+.lcard .price{margin-top:6px;font-size:.98rem}
+.lcard .price b{font-size:1.05rem}
+.lcard .price span{color:var(--faint);font-size:.86rem;display:block}
+.light{background:linear-gradient(180deg,var(--ivory),var(--ivory2));color:var(--inkd);border-radius:28px;padding:34px 30px;margin:38px 0;box-shadow:var(--shadowl)}
+.light .lede{color:var(--mutedd)}
+.light h2{color:var(--inkd)}
+.light .kicker{color:var(--gold2)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.panel.ivory{background:var(--paper);color:var(--inkd);border-color:var(--lined);box-shadow:var(--shadowl)}
+.panel.ivory label{color:var(--mutedd)}
+.panel.ivory input,.panel.ivory select,.panel.ivory textarea{background:#fff;color:var(--inkd);border-color:var(--lined)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.cols,.cols3{grid-template-columns:1fr}.hero h1{font-size:2.1rem}}
+.field{margin-bottom:14px}
+.note{font-size:.86rem;color:var(--faint)}
+.light .note{color:var(--mutedd)}
+.banner{border:1px solid rgba(217,171,94,.5);background:rgba(217,171,94,.09);border-radius:16px;padding:14px 18px;margin:20px 0;color:#f0dcae;font-size:.94rem}
+.banner b{color:var(--gold)}
+.gal{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:18px 0;border-radius:var(--r);overflow:hidden}
+.gal .main{aspect-ratio:16/10;position:relative}
+.gal .side{display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.gal .cell{position:relative;overflow:hidden;min-height:120px}
+.gal .scene{position:absolute;inset:0}.gal .scene svg{width:100%;height:100%;display:block}
+@media(max-width:820px){.gal{grid-template-columns:1fr}.gal .side{display:none}}
+.amen{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:8px}
+.amen div{padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.review{border-bottom:1px solid var(--line);padding:14px 0}
+.review b{color:var(--gold)}
+.bookpanel{position:sticky;top:96px}
+.bkrow{display:flex;justify-content:space-between;padding:.34rem 0;font-size:.95rem;gap:10px}
+.bkrow.tot{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.7rem;font-weight:800;font-size:1.05rem}
+.bkrow .disc{color:var(--ok)}
+.panel.ivory .bkrow.tot{border-top-color:var(--lined)}
+.hostcard{display:flex;gap:14px;align-items:center}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--goldgrad);display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#2a1c05;font-size:1.25rem;flex:none}
+.switchrow{display:flex;align-items:center;gap:14px;background:rgba(217,171,94,.08);border:1px solid rgba(217,171,94,.45);border-radius:16px;padding:16px}
+.panel.ivory .switchrow{background:rgba(217,171,94,.14)}
+.switch{position:relative;width:58px;height:32px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+.switch .tr{position:absolute;inset:0;background:#4a3826;border-radius:999px;transition:.25s;pointer-events:none}
+.switch .tr:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#f3ead9;top:4px;left:4px;transition:.25s}
+.switch input:checked + .tr{background:var(--goldgrad)}
+.switch input:checked + .tr:after{left:30px;background:#2a1c05}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-size:.74rem;text-transform:uppercase;letter-spacing:.1em}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat .n{font-family:var(--serif);font-size:1.7rem;color:var(--gold)}
+.stat .l{font-size:.8rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--faint);margin-top:18px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--ivory);color:var(--inkd);padding:.8rem 1.3rem;border-radius:999px;font-weight:700;box-shadow:var(--shadow);transition:transform .35s ease;z-index:99;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#toTop{position:fixed;right:18px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(23,16,13,.9);color:var(--gold);font-size:1.2rem;display:none;z-index:90;box-shadow:var(--shadow)}
+#toTop.show{display:block}
+footer{border-top:1px solid var(--line);padding:26px 18px 40px;text-align:center;color:var(--faint);font-size:.88rem}
+footer a{color:var(--muted)}
+.secttl{margin:34px 0 4px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;font-size:.8rem;color:var(--muted);margin:2px 4px 2px 0}
+.devhero{border:1px solid rgba(217,171,94,.4);border-radius:28px;padding:40px 34px;margin:26px 0;box-shadow:var(--shadow);background:linear-gradient(135deg,rgba(217,171,94,.13),rgba(23,16,13,0) 55%),var(--bg2)}
+.devhero h1 em{font-style:italic;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+ol.steps{margin:10px 0 0 20px}ol.steps li{margin:.45rem 0}
+.checks{list-style:none}.checks li{padding:.4rem 0 .4rem 1.6rem;position:relative}
+.checks li:before{content:"—";position:absolute;left:0;color:var(--gold)}
+.rangeval{color:var(--gold);font-weight:700}
+</style>
+<meta property="og:title" content="Sleep Over | Vacation Rentals &amp; Smoker-Friendly Stays — Book with Bitcoin" />
+<meta property="og:description" content="Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit — add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Sleep Over | Vacation Rentals &amp; Smoker-Friendly Stays — Book with Bitcoin" />
+<meta name="twitter:description" content="Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit — add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sleep Over", "description": "Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit \u2014 add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}}</script>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <a class="logo" href="#/"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#2a1503" stroke-width="2.4" stroke-linecap="round"/><path d="M6 10.5V20h12v-9.5" stroke="#2a1503" stroke-width="2.4" stroke-linecap="round"/><path d="M17.5 3.2a4.2 4.2 0 1 0 3 6.7 5 5 0 0 1-3-6.7Z" fill="#2a1503"/></svg></span><span>Sleep <em>Over</em></span></a>
+    <nav class="tabs" id="topnav">
+      <a href="#/" data-nav="explore">Explore</a>
+      <a href="#/search" data-nav="search">Search</a>
+      <a href="#/trips" data-nav="trips">Trips</a>
+      <a href="#/wishlist" data-nav="wishlist">Wishlist</a>
+      <a href="#/host" data-nav="host">Become a host</a>
+      <a href="#/developers" data-nav="developers">For Developers</a>
+      <a href="#/install" data-nav="install">Get the app</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<footer>
+  <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="#/connections">Connections</a></div>
+  <div style="margin-top:6px">Sleep Over — a members' marketplace. The platform owns no houses. · Created by OPS' Broker</div>
+  <div style="margin-top:6px"><a href="#/membership-agreement">Membership Agreement</a> · <a href="#/host-agreement">Host Agreement</a> · <a href="#/cancellation">Cancellation Policy</a></div>
+</footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* Sleep Over — curated stays & developments marketplace. Created by OPS' Broker.
+   Platform owns no houses. First stay: 33% off. Minimum stay: 2 nights
+   for guests; administrators on this device are the only exception and
+   may book a 1-night stay. Payments: Bitcoin, Bitcoin credits, gold-backed currencies.
+   Stay insurance is offered at booking only, priced per day at a
+   platform-set rate, and it is Waivo — Sleep Over's one stay-insurance
+   provider, a damage waiver program in lieu of a deposit. No signed
+   contract or bound coverage is claimed in this preview. Guest
+   prices (nightly, cleaning, insurance per day, discount, total) are shown
+   to the guest; earnings and split terms live only in the sign-up
+   agreements and the private host dashboard. Bookings, wishlist and host
+   listings on this device are stored locally on the device only. */
+var SHARE = 0.10, HOST_SHARE = 0.89, INCENT = 0.01, FIRST_OFF = 0.33;
+var MIN_NIGHTS = 2;
+/* Administrator exception (Jay, 2026-12-06): the 2-night minimum applies to
+   everyone EXCEPT administrators. Administrator status is device-local in
+   this preview build — there is no separate login system — and is toggled
+   in the back-office Platform settings panel (host dashboard), saved on
+   this device only, like every other setting in this build. */
+function isAdmin(){ return lsGet("so_admin_v1",false)===true; }
+function setAdmin(on){ lsSet("so_admin_v1",!!on); return isAdmin(); }
+function minNights(){ return isAdmin()?1:MIN_NIGHTS; }
+var INS_PER_DAY_USD = 50; /* Stay insurance: default platform rate, dollars per day. The platform can change it in the back office (host dashboard platform settings); the saved rate is stored on this device. The provider is Waivo — Sleep Over's one stay-insurance provider. Waivo is a damage waiver program (in lieu of a deposit), not a liability policy; no signed Waivo contract is claimed in this preview. */
+function getInsRate(){ var v=parseFloat(lsGet("so_ins_rate_v1",null)); return (isFinite(v)&&v>0)?v:INS_PER_DAY_USD; }
+function setInsRate(v){ v=parseFloat(v); if(isFinite(v)&&v>0){ lsSet("so_ins_rate_v1",v); return v; } return getInsRate(); }
+function insQuote(n,on){ var r=getInsRate(); return {on:!!on,perDay:r,days:n,total:on?Math.round(r*n*100)/100:0}; }
+var CATS = ["All","Cabins","Lakefront","City stays","Country homes","Beach","Luxury","Developments","Pet-friendly","Smoker-friendly","420-friendly"];
+var AMENITIES = ["Fast wifi","Full kitchen","Pool","Hot tub","Washer & dryer","Free parking","Workspace","Fireplace","Kayaks included","Rooftop deck","Gym","Concierge desk"];
+var GRADS = [
+  "linear-gradient(140deg,#f7b733,#fc4a1a)",
+  "linear-gradient(140deg,#355c7d,#6c9ab0)",
+  "linear-gradient(140deg,#614385,#516395)",
+  "linear-gradient(140deg,#134e5e,#71b280)",
+  "linear-gradient(140deg,#232526,#414345)",
+  "linear-gradient(140deg,#8e2de2,#4a00e0)",
+  "linear-gradient(140deg,#c79081,#dfa579)",
+  "linear-gradient(140deg,#0f2027,#2c5364)",
+  "linear-gradient(140deg,#5a3f2a,#a9743f)",
+  "linear-gradient(140deg,#1f4037,#99f2c8)"
+];
+function R(stars,text,by){ return {stars:stars,text:text,by:by}; }
+function seedListings(){ return [
+  {id:"L1",sample:true,smoker:true,pet:true,cat:"Country homes",title:"Peach Orchard Farmhouse",place:"Fort Valley, Georgia",host:"Martha J.",hostType:"Member host",price:0.0028,clean:0.0004,cap:6,beds:4,baths:2,type:"Entire home",rating:4.9,rcount:132,grad:0,amen:["Fast wifi","Full kitchen","Washer & dryer","Free parking","Fireplace"],rules:["Check-in after 3 PM","Quiet hours after 10 PM","Smoking allowed inside — this is a smoker-friendly home"],desc:"Five quiet acres on a country road, a wraparound porch, a wood stove, and a kitchen built for long breakfasts. The orchards are a short walk out the back door.",reviewsList:[R(5,"Porch at sunrise, peaches off the tree — best sleep of our trip.","S. Thompson"),R(5,"Martha left the kitchen stocked. Quiet, warm, easy.","R. Alvarez")]},
+  {id:"L2",sample:true,smoker:false,pet:false,cat:"City stays",title:"Skyline Loft with Rooftop Deck",place:"Atlanta, Georgia",host:"Devon R.",hostType:"Member host",price:0.0041,clean:0.0006,cap:4,beds:2,baths:2,type:"Entire home",rating:4.8,rcount:98,grad:1,amen:["Fast wifi","Full kitchen","Rooftop deck","Workspace","Gym"],rules:["Check-in after 4 PM","No smoking inside","No parties"],desc:"Top-floor loft, floor-to-ceiling glass, and a rooftop deck over the skyline. Fast wifi, full kitchen, walk to the streetcar.",reviewsList:[R(5,"The deck at night is the whole city lit up.","K. Nguyen")]},
+  {id:"L3",sample:true,smoker:true,f420:true,pet:true,cat:"Beach",title:"Beach House on the Sand",place:"Nassau, Bahamas",host:"Island Stays Co.",hostType:"Portfolio host",price:0.0096,clean:0.0011,cap:8,beds:5,baths:3,type:"Entire home",rating:5.0,rcount:211,grad:3,amen:["Pool","Full kitchen","Washer & dryer","Free parking"],rules:["Check-in after 3 PM","Smoking allowed inside — this is a smoker-friendly home","Shoes off on the dock"],desc:"Steps from the water — open-air living room, hammocks under the palms, and a dock for morning swims. Sleeps the whole crew.",reviewsList:[R(5,"Woke up in the water every morning. Perfect.","D. Rolle")]},
+  {id:"L4",sample:true,smoker:false,pet:true,cat:"Country homes",title:"Garden Room in a Family Home",place:"Macon, Georgia",host:"The Perry Family",hostType:"Member host",price:0.0012,clean:0.0002,cap:2,beds:1,baths:1,type:"Private room",rating:4.9,rcount:76,grad:6,amen:["Fast wifi","Free parking"],rules:["Check-in after 2 PM","No smoking inside","Breakfast on request"],desc:"A calm private room with its own entrance and garden view. Home-cooked breakfast on request, and hosts happy to point you to the best of Macon.",reviewsList:[R(5,"Felt like family by breakfast.","J. Carter")]},
+  {id:"L5",sample:true,smoker:true,f420:true,pet:false,cat:"Luxury",title:"Strip-View Suite, High Floor",place:"Las Vegas, Nevada",host:"Vegas Suites Group",hostType:"Portfolio host",price:0.0075,clean:0.0009,cap:4,beds:2,baths:2,type:"Suite",rating:4.7,rcount:164,grad:4,amen:["Fast wifi","Pool","Gym","Concierge desk","Workspace"],rules:["Check-in any time — late check-in always","Smoking allowed inside — this is a smoker-friendly suite"],desc:"High-floor suite with a full Strip view, soaking tub, and blackout quiet when you finally sleep. Late check-in, always.",reviewsList:[R(4,"View is unreal. Check-in took one minute.","M. Flores")]},
+  {id:"L6",sample:true,smoker:false,pet:true,cat:"Lakefront",title:"Lakeside Cabin with a Dock",place:"Lake Lanier, Georgia",host:"Tom W.",hostType:"Member host",price:0.0034,clean:0.0005,cap:5,beds:3,baths:2,type:"Cabin",rating:4.8,rcount:119,grad:7,amen:["Full kitchen","Kayaks included","Fireplace","Free parking","Washer & dryer"],rules:["Check-in after 3 PM","No smoking inside","Life jackets on the dock"],desc:"Pine cabin on still water — private dock, fire pit, kayaks included. The city feels a hundred miles away; it is forty minutes.",reviewsList:[R(5,"Kayaks at dawn, fire at night. Booked again already.","A. Brooks")]},
+  {id:"L7",sample:true,smoker:false,pet:false,cat:"City stays",title:"Historic Brownstone Room",place:"Chicago, Illinois",host:"Angela K.",hostType:"Member host",price:0.0022,clean:0.0003,cap:3,beds:2,baths:1,type:"Private room",rating:4.6,rcount:64,grad:2,amen:["Fast wifi","Workspace"],rules:["Check-in after 3 PM","No smoking inside"],desc:"Sunny room in a greystone two-flat, bay windows, a record player, and a host who knows every bakery on the block.",reviewsList:[R(4,"Warm room, warmer host.","P. Singh")]},
+  {id:"L8",sample:true,smoker:true,f420:true,pet:true,cat:"Cabins",title:"Pine Hollow A-Frame",place:"Blue Ridge, Georgia",host:"Hollow Creek Retreats",hostType:"Portfolio host",price:0.0039,clean:0.0005,cap:4,beds:2,baths:1,type:"Cabin",rating:4.9,rcount:143,grad:8,amen:["Hot tub","Fireplace","Full kitchen","Free parking"],rules:["Check-in after 4 PM","Smoking allowed inside — this is a smoker-friendly cabin","Leave the fire out cold"],desc:"A glass-front A-frame in the pines with a hot tub under the stars and a woodstove inside. Mornings start with creek sound and strong coffee.",reviewsList:[R(5,"Hot tub, snowfall, silence. Five stars.","E. Whitfield")]},
+  {id:"L9",sample:true,smoker:false,pet:false,cat:"Developments",title:"The Meridian Residences — Two-Bedroom",place:"Warner Robins, Georgia",host:"Meridian Development Group",hostType:"Development",price:0.0031,clean:0.0005,cap:4,beds:2,baths:2,type:"Entire home",rating:4.8,rcount:57,grad:9,amen:["Fast wifi","Pool","Gym","Concierge desk","Free parking","Workspace"],rules:["Check-in after 3 PM","No smoking inside","Residents' quiet hours apply"],desc:"A furnished two-bedroom residence inside a new gated development — clubhouse, pool, and a concierge desk, five minutes from the base gates.",reviewsList:[R(5,"Like a hotel that feels like a home. Spotless.","J. Okafor")]},
+  {id:"L10",sample:true,smoker:true,pet:false,cat:"Developments",title:"Harbor Point Tower — Corner Residence",place:"Savannah, Georgia",host:"Harbor Point Developments",hostType:"Development",price:0.0056,clean:0.0008,cap:5,beds:3,baths:2,type:"Entire home",rating:4.9,rcount:88,grad:5,amen:["Fast wifi","Pool","Gym","Concierge desk","Rooftop deck"],rules:["Check-in after 4 PM","Smoking allowed on the residence balcony — smoker-friendly residence"],desc:"Corner residence high in Harbor Point Tower — river views both ways, a residents' lounge, and the historic district at the elevator's foot.",reviewsList:[R(5,"The view alone is worth it. Staff were wonderful.","C. Beaumont")]}
+];}
+/* ---------- state (device-local) ---------- */
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+var state = {
+  bookings: lsGet("so_bookings_v2",[]),
+  wishlist: lsGet("so_wishlist_v2",[]),
+  mine: lsGet("so_hostlistings_v2",[]),
+  reviews: lsGet("so_reviews_v1",{}),
+  hostReviews: lsGet("so_hostreviews_v1",{})
+};
+function allListings(){ return seedListings().concat(state.mine); }
+function listingById(id){ var a=allListings(); for(var i=0;i<a.length;i++) if(a[i].id===id) return a[i]; return null; }
+/* ---------- pure logic (also used by tests) ---------- */
+function nightsBetween(ci,co){ var d=(new Date(co+"T12:00:00")-new Date(ci+"T12:00:00"))/86400000; return isFinite(d)?Math.round(d):0; }
+function isFirstStay(){ return state.bookings.length===0; }
+function totals(L,n,first){
+  var sub=L.price*n, disc=first?sub*FIRST_OFF:0, clean=L.clean, total=sub-disc+clean;
+  return {n:n,sub:sub,disc:disc,clean:clean,total:total,share:total*SHARE,host:total*HOST_SHARE,incent:total*INCENT,first:!!first};
+}
+function applyFilters(list,f){
+  return list.filter(function(L){
+    if(f.cat && f.cat!=="All"){ if(f.cat==="Smoker-friendly"){ if(!L.smoker) return false; } else if(f.cat==="420-friendly"){ if(!L.f420) return false; } else if(f.cat==="Pet-friendly"){ if(!L.pet) return false; } else if(L.cat!==f.cat) return false; }
+    if(f.f420 && !L.f420) return false;
+    if(f.q){ var hay=(L.title+" "+L.place+" "+L.host).toLowerCase(); if(hay.indexOf(f.q.toLowerCase())<0) return false; }
+    if(f.guests && L.cap<f.guests) return false;
+    if(f.maxPrice!=null && L.price>f.maxPrice) return false;
+    if(f.minBeds && L.beds<f.minBeds) return false;
+    if(f.type && L.type!==f.type) return false;
+    if(f.smoker && !L.smoker) return false;
+    if(f.amen && f.amen.length){ for(var i=0;i<f.amen.length;i++) if(L.amen.indexOf(f.amen[i])<0) return false; }
+    return true;
+  });
+}
+function makeRef(){ var c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s=""; for(var i=0;i<6;i++) s+=c[Math.floor(Math.random()*c.length)]; return "SO-"+s; }
+function createBooking(listingId,ci,co,guests,pay,insOn,guestName){
+  var L=listingById(listingId); if(!L) return null;
+  var n=nightsBetween(ci,co); if(n<minNights()) return null;
+  var t=totals(L,n,isFirstStay());
+  var iq=insQuote(n,insOn);
+  var b={ref:makeRef(),listingId:L.id,title:L.title,place:L.place,host:L.host,checkIn:ci,checkOut:co,guests:guests,pay:pay||"Bitcoin",n:t.n,sub:t.sub,disc:t.disc,clean:t.clean,total:t.total,share:t.share,hostGets:t.host,incent:t.incent,first:t.first,smoker:!!L.smoker,ins:iq.on,insPerDay:iq.perDay,insTotal:iq.total,guest:guestName||"",screened:!!guestName,status:"booked",made:new Date().toISOString()};
+  state.bookings.push(b); lsSet("so_bookings_v2",state.bookings);
+  return b;
+}
+/* ---------- Incentives & Awards fund (Jay, 2026-12-06) ----------
+   Every booking total splits three ways: host 89%, platform 10%, and
+   1% into the Incentives & Awards fund. The fund pays bonuses and
+   per-diem-style award credits members can spend inside the family —
+   a Sleep Over room, an Excalibur Line ticket, Mall goods, a ride.
+   Stay insurance (Waivo) is billed separately and is NOT in the split
+   base. Fund figures live only in the agreements and back offices. */
+function incentFund(){
+  var rows=state.bookings.map(function(b){ return {ref:b.ref,title:b.title,amount:(typeof b.incent==="number"?b.incent:(b.total||0)*INCENT),status:b.status}; });
+  var bal=rows.reduce(function(s,r){ return s+r.amount; },0);
+  return {balance:bal,rows:rows};
+}
+function myAwards(){ return lsGet("so_awards_v1",{credits:0,note:""}); }
+/* ---------- cancellation (Jay's standard policy, final form 2026-12-06) ----------
+   The PRINCIPAL is the stay price: the nightly price for the nights
+   booked, less any first-stay discount. Taxes, service fees (the
+   cleaning fee is the service fee in this build), and the Waivo stay
+   insurance charge are NON-REFUNDABLE in all cases.
+   Cancel 24 hours or more before check-in: the principal comes back in
+   full. Cancel inside 24 hours, or no-show: the guest forfeits about
+   30% of the stay price and the rest of the principal comes back. */
+var FORFEIT_RATE = 0.30;
+function bookingPrincipal(b){ return Math.round((b.sub-(b.disc||0))*1e8)/1e8; }
+function cancelRefund(b,when){
+  var w=when?new Date(when):new Date();
+  var ci=new Date(b.checkIn+"T12:00:00");
+  var hrs=(ci-w)/3600000;
+  var full=isFinite(hrs) && hrs>=24;
+  var principal=bookingPrincipal(b);
+  var back=full?principal:Math.round(principal*(1-FORFEIT_RATE)*1e8)/1e8;
+  return {full:full,forfeitRate:full?0:FORFEIT_RATE,hours:isFinite(hrs)?hrs:0,
+    principal:principal,stayBack:back,insBack:0};
+}
+function cancelBooking(ref,when){
+  for(var i=0;i<state.bookings.length;i++){
+    var b=state.bookings[i];
+    if(b.ref!==ref) continue;
+    if(b.status==="cancelled") return null;
+    var r=cancelRefund(b,when);
+    b.status="cancelled"; b.cancelledAt=new Date().toISOString();
+    b.refundFull=r.full; b.refundForfeitRate=r.forfeitRate; b.refundPrincipal=r.principal; b.refundStay=r.stayBack; b.refundIns=0;
+    lsSet("so_bookings_v2",state.bookings);
+    return r;
+  }
+  return null;
+}
+/* ---------- two-way reviews ----------
+   Guests review homes/hosts (shown on the listing). Hosts review guests
+   (shown to that guest on their trips page and in the host dashboard —
+   never on public pages). */
+function reviewsFor(listingId){ return state.reviews[listingId]||[]; }
+function addReview(listingId,stars,text,by){
+  if(!listingById(listingId)) return null;
+  var r={stars:Math.max(1,Math.min(5,+stars||5)),text:String(text||"").trim(),by:String(by||"Guest").trim()||"Guest",at:new Date().toISOString()};
+  if(!r.text) return null;
+  (state.reviews[listingId]=state.reviews[listingId]||[]).push(r);
+  lsSet("so_reviews_v1",state.reviews);
+  return r;
+}
+function hostReviewFor(ref){ return state.hostReviews[ref]||null; }
+function addHostReview(ref,stars,text,by){
+  var found=false; for(var i=0;i<state.bookings.length;i++) if(state.bookings[i].ref===ref) found=true;
+  if(!found) return null;
+  var r={stars:Math.max(1,Math.min(5,+stars||5)),text:String(text||"").trim(),by:String(by||"Host").trim()||"Host",at:new Date().toISOString()};
+  if(!r.text) return null;
+  state.hostReviews[ref]=r;
+  lsSet("so_hostreviews_v1",state.hostReviews);
+  return r;
+}
+function createListing(f){
+  var L={id:"H"+Date.now(),sample:false,mine:true,smoker:!!f.smoker,f420:!!f.f420,pet:!!f.pet,cat:f.cat||"Country homes",title:f.title,place:f.place,host:f.host,hostType:f.hostType||"Member host",dev:f.dev||"",price:+f.price||0,clean:+f.clean||0,cap:+f.cap||1,beds:+f.beds||1,baths:+f.baths||1,type:f.type||"Entire home",rating:5.0,rcount:0,grad:(+f.grad>=0?+f.grad:Math.floor(Math.random()*GRADS.length)),amen:f.amen||[],rules:f.rules&&f.rules.length?f.rules:["Check-in after 3 PM"],desc:f.desc||"A welcoming place to sleep over.",reviewsList:[]};
+  if(L.smoker && !/smok/i.test(L.rules.join(" "))) L.rules.push("Smoking allowed inside — this is a smoker-friendly home");
+  if(L.f420 && !/420/.test(L.rules.join(" "))) L.rules.push("420-friendly — welcomed at this property, as set by the host");
+  state.mine.push(L); lsSet("so_hostlistings_v2",state.mine);
+  return L;
+}
+function toggleWish(id){
+  var i=state.wishlist.indexOf(id);
+  if(i>=0) state.wishlist.splice(i,1); else state.wishlist.push(id);
+  lsSet("so_wishlist_v2",state.wishlist);
+  return state.wishlist.indexOf(id)>=0;
+}
+function memberAgreement(){ return lsGet("so_member_agreement_v1",null); }
+function hostAgreementRec(){ return lsGet("so_host_agreement_v1",null); }
+function acceptAgreement(kind,name){
+  var rec={kind:kind,name:name,acceptedAt:new Date().toISOString(),version:1,record:"device-local only"};
+  lsSet(kind==="host"?"so_host_agreement_v1":"so_member_agreement_v1",rec);
+  return rec;
+}
+var SO={SHARE:SHARE,HOST_SHARE:HOST_SHARE,INCENT:INCENT,incentFund:incentFund,myAwards:myAwards,FIRST_OFF:FIRST_OFF,MIN_NIGHTS:MIN_NIGHTS,isAdmin:isAdmin,setAdmin:setAdmin,minNights:minNights,INS_PER_DAY_USD:INS_PER_DAY_USD,getInsRate:getInsRate,setInsRate:setInsRate,insQuote:insQuote,FORFEIT_RATE:FORFEIT_RATE,bookingPrincipal:bookingPrincipal,cancelRefund:cancelRefund,cancelBooking:cancelBooking,reviewsFor:reviewsFor,addReview:addReview,hostReviewFor:hostReviewFor,addHostReview:addHostReview,state:state,allListings:allListings,listingById:listingById,nightsBetween:nightsBetween,totals:totals,applyFilters:applyFilters,createBooking:createBooking,createListing:createListing,toggleWish:toggleWish,isFirstStay:isFirstStay,memberAgreement:memberAgreement,hostAgreement:hostAgreementRec,acceptAgreement:acceptAgreement};
+if(typeof window!=="undefined") window.SO=SO;
+</script>
+<script>
+"use strict";
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function btc(n){ return "₿ "+Number(n).toFixed(4); }
+function usd(n){ return "$"+Number(n).toFixed(2); }
+function toast(msg){ var t=$("toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); },3400); }
+function scene(L,seed){
+  var g=GRADS[L.grad%GRADS.length];
+  return '<div class="scene" style="background:'+g+'"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  +'<circle cx="'+(300+((seed||0)%40))+'" cy="62" r="30" fill="rgba(255,246,236,.85)"/>'
+  +'<path d="M0 235 L90 160 L170 225 L250 150 L400 240 L400 300 L0 300 Z" fill="rgba(20,10,4,.28)"/>'
+  +'<path d="M120 235 L200 165 L280 235 Z" fill="rgba(23,16,13,.75)"/>'
+  +'<rect x="155" y="205" width="90" height="55" fill="rgba(23,16,13,.75)"/>'
+  +'<rect x="188" y="228" width="24" height="32" fill="rgba(255,209,102,.9)"/>'
+  +'<path d="M0 268 Q100 252 200 268 T400 268 L400 300 L0 300 Z" fill="rgba(20,10,4,.35)"/>'
+  +'</svg></div>';
+}
+function heartSVG(){ return '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>'; }
+function badges(L){
+  var h='<div class="badgerow">';
+  h+='<span class="bdg">No deposit necessary</span>';
+  if(L.smoker) h+='<span class="bdg smoke">Smoker-friendly</span>';
+  if(L.f420) h+='<span class="bdg smoke">420-friendly</span>';
+  if(L.sample) h+='<span class="bdg sample">Sample listing</span>';
+  if(L.hostType==="Development") h+='<span class="bdg">Development</span>';
+  return h+'</div>';
+}
+function cardHTML(L){
+  var on=state.wishlist.indexOf(L.id)>=0;
+  return '<div class="lcard"><a href="#/listing/'+L.id+'"><div class="photo">'+scene(L,L.id.charCodeAt(1)||0)+badges(L)
+  +'<button class="heart'+(on?" on":"")+'" data-wish="'+L.id+'" aria-label="Save to wishlist">'+heartSVG()+'</button></div></a>'
+  +'<a href="#/listing/'+L.id+'"><div class="body"><div class="trow"><span class="title">'+esc(L.title)+'</span><span class="rate">★ '+Number(L.rating).toFixed(1)+' ('+L.rcount+')</span></div>'
+  +'<div class="sub">'+esc(L.place)+' · '+esc(L.type)+' · Sleeps '+L.cap+'</div>'
+  +'<div class="price"><b>'+btc(L.price)+'</b> night</div></div></a></div>';
+}
+function gridHTML(list){
+  if(!list.length) return '<div class="empty">No stays match — loosen a filter or two and look again.</div>';
+  return '<div class="grid">'+list.map(cardHTML).join("")+'</div>';
+}
+function previewBanner(){
+  return '<div class="banner"><b>Preview:</b> Sleep Over is being built out. Every property shown is a <b>sample listing</b> so you can see exactly how Sleep Over works — no real homes, developments, or hosts are listed yet, and bookings are saved on this device only.</div>';
+}
+var curCat="All";
+function pageExplore(){
+  var list=applyFilters(allListings(),{cat:curCat});
+  var chips=CATS.map(function(c){ var cls="chip"+(c===curCat?" on":"")+(c==="Smoker-friendly"?" smoke":""); return '<button class="'+cls+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'; }).join("");
+  return '<section class="hero"><div class="kicker">Curated stays · Developments · Bitcoin</div>'
+  +'<h1>Stay somewhere <em>beautiful</em>. Pay in Bitcoin.</h1>'
+  +'<p class="lede" style="margin-top:10px">Sleep Over is a members\u2019 marketplace of curated homes, residences, and whole developments — owned by members, never by the platform. Prices are shown in Bitcoin before you pay. And when a place is smoker-friendly, it says so proudly, right on the listing.</p>'
+  +'<form class="searchbar" id="heroSearch"><div class="seg"><label for="hsWhere">Where</label><input id="hsWhere" type="text" placeholder="City, state, or place"></div>'
+  +'<div class="seg"><label for="hsIn">Check in</label><input id="hsIn" type="date"></div>'
+  +'<div class="seg"><label for="hsOut">Check out</label><input id="hsOut" type="date"></div>'
+  +'<div class="seg"><label for="hsGuests">Guests</label><input id="hsGuests" type="number" min="1" max="16" value="2"></div>'
+  +'<button class="btn" type="submit" style="align-self:center">Search</button></form>'
+  +'<p class="note">First stay? <b style="color:var(--gold)">33% off</b> — applied automatically at booking. · <b style="color:var(--gold)">No deposit necessary</b> — Waivo stay insurance at booking instead. · Every stay is 2 nights minimum. · <a href="#/search">Advanced search &amp; filters</a></p></section>'
+  + previewBanner()
+  +'<div class="chips">'+chips+'</div>'
+  +'<div id="exploreGrid">'+gridHTML(list)+'</div>'
+  +'<section class="light"><div class="kicker">Why Sleep Over</div><h2>Built for guests who stay — and owners who list.</h2>'
+  +'<p class="lede">No platform-owned houses. The nightly price, cleaning fee, and total are shown before payment, and payment runs in Bitcoin, Bitcoin credits, or gold-backed currencies.</p>'
+  +'<div class="cols3" style="margin-top:18px">'
+  +'<div><h3>Smoker-friendly, in the open</h3><p class="note" style="font-size:.95rem">Most platforms bury it or ban it. Here, hosts set it, the gold badge shows it, and the filter finds it.</p></div>'
+  +'<div><h3>Developments welcome</h3><p class="note" style="font-size:.95rem">Own a development or a portfolio of properties? List the units here and manage them all from one dashboard.</p></div>'
+  +'<div><h3>Members both ways</h3><p class="note" style="font-size:.95rem">Guests and hosts are both members of the same marketplace. Omni-Present Solutions administers the platform.</p></div></div>'
+  +'<p style="margin-top:18px"><a class="btn gold" href="#/developers">For Developers &amp; Portfolio Owners</a> <a class="btn ghost" style="color:var(--inkd);border-color:var(--lined)" href="#/host">List your property</a></p></section>';
+}
+function pageSearch(){
+  var amenChecks=AMENITIES.map(function(a){ return '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:500"><input type="checkbox" class="sfAmen" value="'+esc(a)+'" style="width:auto"> '+esc(a)+'</label>'; }).join("");
+  return '<h1 style="margin-top:26px">Search &amp; filters</h1><p class="lede">Every stay on Sleep Over, with the filters that matter — including smoker-friendly, front and center.</p>'
+  +'<div class="cols" style="margin-top:20px;align-items:start"><div class="panel"><h2 style="font-size:1.2rem">Filters</h2>'
+  +'<div class="field"><label for="sfQ">Place, property, or host</label><input id="sfQ" type="text" placeholder="e.g. Georgia, cabin, development"></div>'
+  +'<div class="field"><label for="sfGuests">Guests (minimum the place sleeps)</label><input id="sfGuests" type="number" min="1" max="16" value="1"></div>'
+  +'<div class="field"><label for="sfPrice">Max price per night — <span class="rangeval" id="sfPriceVal"></span></label><input id="sfPrice" type="range" min="0.001" max="0.010" step="0.0001" value="0.010"></div>'
+  +'<div class="field"><label for="sfBeds">Bedrooms (minimum)</label><select id="sfBeds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>'
+  +'<div class="field"><label for="sfType">Type</label><select id="sfType"><option value="">Any type</option><option>Entire home</option><option>Private room</option><option>Cabin</option><option>Suite</option></select></div>'
+  +'<div class="field"><label>Amenities</label><div style="display:grid;gap:6px">'+amenChecks+'</div></div>'
+  +'<div class="switchrow"><div style="flex:1"><b>Smoker-friendly only</b><div class="note">Show only places where smoking is welcome. Sleep Over is known for it.</div></div><span class="switch"><input type="checkbox" id="sfSmoker"><span class="tr"></span></span></div>'
+  +'<div class="switchrow" style="margin-top:10px"><div style="flex:1"><b>420-friendly only</b><div class="note">Show only places marked 420-friendly by their host.</div></div><span class="switch"><input type="checkbox" id="sf420"><span class="tr"></span></span></div>'
+  +'<p style="margin-top:16px"><button class="btn block" id="sfGo" type="button">Show stays</button></p></div>'
+  +'<div><h2 style="font-size:1.2rem" id="sfCount"></h2><div id="sfResults"></div></div></div>';
+}
+function runSearch(){
+  var amen=[]; var boxes=document.querySelectorAll(".sfAmen");
+  for(var i=0;i<boxes.length;i++) if(boxes[i].checked) amen.push(boxes[i].value);
+  var f={q:$("sfQ").value.trim(),guests:+$("sfGuests").value||1,maxPrice:+$("sfPrice").value,minBeds:+$("sfBeds").value,type:$("sfType").value,smoker:$("sfSmoker").checked,f420:$("sf420").checked,amen:amen};
+  var list=applyFilters(allListings(),f);
+  $("sfCount").textContent=list.length+(list.length===1?" stay":" stays")+" found";
+  $("sfResults").innerHTML=gridHTML(list);
+  bindHearts($("sfResults"));
+}
+function pageListing(id){
+  var L=listingById(id);
+  if(!L) return '<div class="empty">That listing is not here anymore. <a href="#/">Back to Explore</a></div>';
+  var on=state.wishlist.indexOf(L.id)>=0;
+  var amen=L.amen.map(function(a){ return '<div>'+esc(a)+'</div>'; }).join("");
+  var rules=L.rules.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join("");
+  var allRevs=L.reviewsList.concat(reviewsFor(L.id));
+  var revs=allRevs.length?allRevs.map(function(r){ return '<div class="review"><b>'+"★".repeat(r.stars)+'</b> '+esc(r.text)+'<br><span class="note">— '+esc(r.by)+'</span></div>'; }).join(""):'<p class="note">No reviews yet — be the first to sleep over.</p>';
+  var maRec=memberAgreement();
+  var reviewForm='<div class="panel" style="margin-top:16px;box-shadow:none"><h3>Stayed here? Leave a review</h3>'
+  +'<div class="field" style="margin-top:10px"><label for="rvStars">Your rating</label><select id="rvStars"><option value="5">★★★★★ — 5</option><option value="4">★★★★ — 4</option><option value="3">★★★ — 3</option><option value="2">★★ — 2</option><option value="1">★ — 1</option></select></div>'
+  +'<div class="field"><label for="rvName">Your name</label><input id="rvName" type="text" autocomplete="name" value="'+(maRec?esc(maRec.name):"")+'" placeholder="Your name"></div>'
+  +'<div class="field"><label for="rvText">Your review</label><textarea id="rvText" rows="3" placeholder="How was the stay?"></textarea></div>'
+  +'<p><button class="btn small" id="rvGo" type="button">Post review</button></p>'
+  +'<p class="note" style="margin-top:8px">Guest reviews of the home and host appear on this listing. Reviews run both ways on Sleep Over — hosts review their guests too, and a host\u2019s review of a guest appears to that guest on their trips page, not on public pages.</p></div>';
+  return '<p style="margin-top:22px"><a href="#/">← All stays</a></p>'
+  +'<h1 style="margin-top:8px">'+esc(L.title)+'</h1>'
+  +'<p class="lede">★ '+Number(L.rating).toFixed(1)+' · '+L.rcount+' reviews · '+esc(L.place)+' · '+esc(L.type)+' · Sleeps '+L.cap+' · '+L.beds+' bd · '+L.baths+' ba'+(L.smoker?' · <b style="color:var(--gold)">Smoker-friendly</b>':'')+(L.f420?' · <b style="color:var(--gold)">420-friendly</b>':'')+' · <b style="color:var(--gold)">No deposit necessary</b></p>'
+  +'<div class="gal"><div class="main">'+scene(L,3)+badges(L)+'</div><div class="side"><div class="cell">'+scene(L,11)+'</div><div class="cell">'+scene(L,27)+'</div></div></div>'
+  +(L.sample?'<p class="note">Sample listing — an example property showing how Sleep Over listings work. No real property is offered yet.</p>':'')
+  +'<div class="cols" style="align-items:start"><div>'
+  +'<div class="hostcard panel" style="box-shadow:none"><span class="avatar">'+esc(L.host.charAt(0))+'</span><div><b>'+esc(L.title)+'</b><br><span class="note">Hosted by '+esc(L.host)+' · '+esc(L.hostType)+' member</span></div></div>'
+  +'<h2 style="margin-top:24px">About this place</h2><p class="lede" style="color:var(--ink)">'+esc(L.desc)+'</p>'
+  +'<h2 style="margin-top:24px">Amenities</h2><div class="amen">'+amen+'</div>'
+  +'<h2 style="margin-top:24px">House rules</h2><ul class="checks">'+rules+'</ul>'
+  +(L.smoker?'<div class="banner"><b>Smoker-friendly:</b> smoking is welcome at this property, as set by the host. It is part of what Sleep Over is known for.</div>':'')
+  +(L.f420?'<div class="banner"><b>420-friendly:</b> this property is 420-friendly, as set by the host.</div>':'')
+  +'<h2 style="margin-top:24px">Reviews</h2>'+revs+reviewForm
+  +'<h2 style="margin-top:24px">Location</h2><p class="lede" style="color:var(--ink)">'+esc(L.place)+'. Exact address is shared with the guest after a booking is confirmed — the same way the established home-sharing platforms handle it.</p>'
+  +'</div>'
+  +'<div class="panel ivory bookpanel"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:var(--serif);font-size:1.4rem">'+btc(L.price)+'</span><span class="note">per night</span></div>'
+  +(memberAgreement()?'<p class="note">Membership active on this device as '+esc(memberAgreement().name)+'.</p>':'<p class="note">Booking requires the <a href="#/membership-agreement">Membership Agreement</a> — guest status activates once it is accepted.</p>')
+  +'<div class="field" style="margin-top:12px"><label for="bkIn">Check in</label><input id="bkIn" type="date"></div>'
+  +'<div class="field"><label for="bkOut">Check out</label><input id="bkOut" type="date"></div>'
+  +'<div class="field"><label for="bkGuests">Guests</label><input id="bkGuests" type="number" min="1" max="'+L.cap+'" value="2"></div>'
+  +'<div class="field"><label for="bkPay">Pay with</label><select id="bkPay"><option>Bitcoin</option><option>Bitcoin credits</option><option>Gold-backed currency</option></select></div>'
+  +'<div class="field"><label for="bkScreenName">Guest screening — your full name, as on your ID</label><input id="bkScreenName" type="text" autocomplete="name" placeholder="Full name as it appears on your ID"></div>'
+  +'<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--inkd)"><input type="checkbox" id="bkScreenId" style="width:auto;margin-top:4px"> <span>I confirm the government ID I will show at check-in matches this name. This is Sleep Over\u2019s screening step at this stage — the guest\u2019s own ID confirmation, typed here in the booking flow.</span></label>'
+  +'<div class="switchrow" style="margin-top:12px"><div style="flex:1"><b>Add stay insurance — through Waivo</b><div class="note">Optional cover for your stay, added at booking only — like adding cover to a rental car. Waivo is Sleep Over\u2019s one stay-insurance provider: a damage waiver in lieu of a deposit, covering accidental and intentional damage, pet damage, and guest theft, with no deductible. Priced per day at '+usd(getInsRate())+' a day, charged for each night of your stay. It is never part of the listing price, and it is set here, at booking, nowhere else. Waivo is the program Sleep Over is bringing in — no signed contract is in place yet today.</div></div><span class="switch"><input type="checkbox" id="bkIns"><span class="tr"></span></span></div>'
+  +(isAdmin()?'<p class="note" style="margin-top:10px">Minimum stay: 2 nights for guests. <b>Administrator exception:</b> you are an administrator on this device, so you may book a 1-night stay.</p>':'<p class="note" style="margin-top:10px">Minimum stay: 2 nights — every Sleep Over stay runs at least 2 nights.</p>')
+  +'<div id="bkBreak"><p class="note">Pick your dates to see the full price.</p></div>'
+  +'<p style="margin-top:14px"><button class="btn block" id="bkGo" type="button">Reserve</button></p>'
+  +'<p class="note" style="margin-top:10px"><b>Cancellation:</b> cancel 24 hours or more before check-in and the stay price is refunded — taxes, fees, and stay insurance are non-refundable. Inside 24 hours or a no-show, about 30% of the stay price is forfeited and the rest comes back. <a href="#/cancellation" style="color:var(--gold2)">Cancellation Policy</a></p>'
+  +'<p style="margin-top:10px"><button class="btn ghost block" id="bkWish" type="button" style="color:var(--inkd);border-color:var(--lined)">'+(on?"♥ Saved to wishlist":"♡ Save to wishlist")+'</button></p>'
+  +'<p class="note" style="margin-top:10px">Bookings are saved on this device in this preview. Payment is arranged in the currency you choose.</p>'
+  +'</div></div>';
+}
+function paintBreak(L){
+  var box=$("bkBreak"); if(!box) return;
+  var ci=$("bkIn").value, co=$("bkOut").value, n=nightsBetween(ci,co);
+  if(!ci||!co||n<=0){ box.innerHTML='<p class="note">Pick a check-out after your check-in to see the full price.</p>'; return; }
+  if(n<minNights()){ box.innerHTML=isAdmin()?'<p class="note"><b>1-night minimum.</b> As an administrator on this device you may book a 1-night stay — pick a check-out after your check-in to see the full price.</p>':'<p class="note"><b>2-night minimum.</b> Sleep Over stays run at least 2 nights — push your check-out out by a night to see the full price.</p>'; return; }
+  var t=totals(L,n,isFirstStay());
+  var iq=insQuote(n, $("bkIns") && $("bkIns").checked);
+  box.innerHTML='<div class="bkrow"><span>'+btc(L.price)+' × '+n+' night'+(n===1?"":"s")+'</span><span>'+btc(t.sub)+'</span></div>'
+  +(t.disc>0?'<div class="bkrow"><span class="disc">First stay — 33% off</span><span class="disc">−'+btc(t.disc)+'</span></div>':'')
+  +'<div class="bkrow"><span>Cleaning fee</span><span>'+btc(t.clean)+'</span></div>'
+  +(iq.on?'<div class="bkrow"><span>Stay insurance (Waivo) — '+usd(iq.perDay)+' × '+n+' nights</span><span>'+usd(iq.total)+'</span></div>':'')
+  +'<div class="bkrow tot"><span>Total</span><span>'+btc(t.total)+'</span></div>'
+  +(iq.on?'<p class="note">Your stay total is '+btc(t.total)+'. Stay insurance is separate: '+usd(iq.perDay)+' a day × '+n+' nights = '+usd(iq.total)+', billed at booking.</p>':'');
+}
+function pageTrips(){
+  if(!state.bookings.length) return '<h1 style="margin-top:26px">Your trips</h1><div class="empty">No trips yet on this device. <a href="#/">Find a place to sleep over</a> — your first stay is 33% off.</div><div class="panel" style="margin-top:14px"><h2>My awards</h2><p class="note">Award credits come from the Sleep Over Incentives &amp; Awards fund — bonuses and per-diem-style credits a member can spend inside the family: a Sleep Over room, an Excalibur Line ticket, goods in Clear Magic Mall, a ride on Omni Rides. Your awards show only here, in your own back office.</p><div class="bkrow" style="margin-top:8px"><span>Your award credits on this device</span><span>'+btc(myAwards().credits||0)+'</span></div></div>';
+  var rows=state.bookings.slice().reverse().map(function(b){
+    var hr=hostReviewFor(b.ref);
+    return '<div class="panel" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+esc(b.title)+'</b><span class="pill">Ref '+esc(b.ref)+'</span>'+(b.status==="cancelled"?'<span class="pill" style="color:var(--bad)">Cancelled</span>':'')+'</div>'
+    +'<p class="note">'+esc(b.place)+' · Host: '+esc(b.host)+'</p>'
+    +'<div class="bkrow"><span>'+esc(b.checkIn)+' → '+esc(b.checkOut)+' · '+b.n+' nights · '+b.guests+' guests</span><span>'+btc(b.total)+'</span></div>'
+    +(b.disc>0?'<div class="bkrow"><span>First-stay discount applied</span><span>−'+btc(b.disc)+'</span></div>':'')
+    +(b.insTotal>0?'<div class="bkrow"><span>Stay insurance (Waivo) — '+usd(b.insPerDay)+' × '+b.n+' nights (added at booking)</span><span>'+usd(b.insTotal)+'</span></div>':'')
+    +'<div class="bkrow"><span>Paid with</span><span>'+esc(b.pay)+'</span></div>'
+    +(b.smoker?'<p><span class="bdg smoke">Smoker-friendly</span></p>':'')
+    +(hr?'<div class="review" style="margin-top:8px"><b>'+"★".repeat(hr.stars)+'</b> '+esc(hr.text)+'<br><span class="note">— Your host\u2019s review of you, by '+esc(hr.by)+'</span></div>':'')
+    +(b.status==="cancelled"
+      ? '<p class="note" style="margin-top:10px">Cancelled. Refund of the stay price: <b>'+btc(b.refundStay||0)+'</b> of '+btc(b.refundPrincipal||0)+' principal'+(b.refundFull?' (cancelled 24 hours or more before check-in — principal refunded in full)':' (cancelled inside 24 hours or no-show — about 30% of the stay price forfeited)')+'. Taxes, fees, and Waivo stay insurance are non-refundable. See the <a href="#/cancellation">Cancellation Policy</a>.</p>'
+      : '<p style="margin-top:12px"><button class="btn small ghost" type="button" data-cancel="'+esc(b.ref)+'">Cancel this trip</button> <span class="note">Per the <a href="#/cancellation">Cancellation Policy</a>: 24 hours or more before check-in, the stay price is refunded; inside 24 hours, about 30% of the stay price is forfeited. Taxes, fees, and stay insurance are non-refundable.</span></p>')
+    +'</div>';
+  }).join("");
+  var aw=myAwards();
+  var awards='<div class="panel" style="margin-top:14px"><h2>My awards</h2><p class="note">Award credits come from the Sleep Over Incentives &amp; Awards fund — bonuses and per-diem-style credits a member can spend inside the family: a Sleep Over room, an Excalibur Line ticket, goods in Clear Magic Mall, a ride on Omni Rides. Your awards are yours alone: they show only here, in your own back office, never on public pages.</p><div class="bkrow" style="margin-top:8px"><span>Your award credits on this device</span><span>'+btc(aw.credits||0)+'</span></div>'+(aw.note?'<p class="note" style="margin-top:6px">'+esc(aw.note)+'</p>':'')+'</div>';
+  return '<h1 style="margin-top:26px">Your trips</h1><p class="lede">Bookings saved on this device.</p>'+awards+rows;
+}
+function pageWishlist(){
+  var list=allListings().filter(function(L){ return state.wishlist.indexOf(L.id)>=0; });
+  return '<h1 style="margin-top:26px">Your wishlist</h1><p class="lede">Saved on this device — tap the heart on any stay to add or remove it.</p>'
+  +(list.length?gridHTML(list):'<div class="empty">Nothing saved yet. <a href="#/">Browse stays</a> and tap a heart.</div>');
+}
+function pageHost(){
+  var amenChecks=AMENITIES.map(function(a){ return '<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="hfAmen" value="'+esc(a)+'" style="width:auto"> '+esc(a)+'</label>'; }).join("");
+  var gradOpts=GRADS.map(function(g,i){ return '<option value="'+i+'">Style '+(i+1)+'</option>'; }).join("");
+  return '<section class="hero"><div class="kicker">Hosting on Sleep Over</div><h1>Your property, <em>your terms.</em></h1>'
+  +'<p class="lede" style="margin-top:10px">List a home, a residence, or a whole development. You set the nightly price and the cleaning fee, and you decide the rules, including whether your place is smoker-friendly. Full host terms are set out in the <a href="#/host-agreement">Host Agreement</a>, which is accepted before host status activates.</p></section>'
+  +'<div class="cols" style="align-items:start"><div class="panel ivory"><h2>List a property</h2>'
+  +'<div class="field"><label for="hfTitle">Property title</label><input id="hfTitle" type="text" placeholder="e.g. Riverwalk Two-Bedroom Residence"></div>'
+  +'<div class="field"><label for="hfPlace">Location</label><input id="hfPlace" type="text" placeholder="City, State"></div>'
+  +'<div class="field"><label for="hfHost">Your host name (as guests see it)</label><input id="hfHost" type="text" placeholder="e.g. Harbor Point Developments"></div>'
+  +'<div class="field"><label for="hfDev">Development / portfolio name (optional)</label><input id="hfDev" type="text" placeholder="Groups this property in your dashboard"></div>'
+  +'<div class="cols"><div class="field"><label for="hfType">Type</label><select id="hfType"><option>Entire home</option><option>Private room</option><option>Cabin</option><option>Suite</option></select></div>'
+  +'<div class="field"><label for="hfCat">Category</label><select id="hfCat"><option>Country homes</option><option>Cabins</option><option>Lakefront</option><option>City stays</option><option>Beach</option><option>Luxury</option><option>Developments</option></select></div></div>'
+  +'<div class="cols"><div class="field"><label for="hfPrice">Price per night (BTC)</label><input id="hfPrice" type="number" step="0.0001" min="0" placeholder="0.0030"></div>'
+  +'<div class="field"><label for="hfClean">Cleaning fee (BTC)</label><input id="hfClean" type="number" step="0.0001" min="0" placeholder="0.0005"></div></div>'
+  +'<div class="cols3"><div class="field"><label for="hfCap">Sleeps</label><input id="hfCap" type="number" min="1" value="4"></div>'
+  +'<div class="field"><label for="hfBeds">Bedrooms</label><input id="hfBeds" type="number" min="0" value="2"></div>'
+  +'<div class="field"><label for="hfBaths">Baths</label><input id="hfBaths" type="number" min="1" value="1"></div></div>'
+  +'<div class="field"><label>Photos</label><div style="border:1px dashed var(--lined);border-radius:12px;padding:16px"><p class="note">Photo upload arrives with the full launch. For this preview, pick the look your listing wears:</p><select id="hfGrad">'+gradOpts+'</select></div></div>'
+  +'<div class="field"><label>Amenities</label><div style="display:grid;gap:6px">'+amenChecks+'</div></div>'
+  +'<div class="field"><label for="hfRules">House rules (one per line)</label><textarea id="hfRules" rows="3">Check-in after 3 PM</textarea></div>'
+  +'<div class="field"><label for="hfDesc">Description</label><textarea id="hfDesc" rows="3" placeholder="Tell guests what makes this place worth coming back to."></textarea></div>'
+  +'<div class="switchrow"><div style="flex:1"><b>Smoker-friendly property</b><div class="note">Turn this on and your listing carries the gold Smoker-friendly badge and appears in the smoker-friendly filter. Sleep Over is known for welcoming smokers.</div></div><span class="switch"><input type="checkbox" id="hfSmoker"><span class="tr"></span></span></div>'
+  +'<div class="switchrow" style="margin-top:10px"><div style="flex:1"><b>420-friendly property</b><div class="note">Turn this on and your listing carries the gold 420-friendly badge and appears in the 420-friendly filter.</div></div><span class="switch"><input type="checkbox" id="hf420"><span class="tr"></span></span></div>'
+  +'<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:500"><input type="checkbox" id="hfPet" style="width:auto"> Pets welcome</label>'
+  +'<p style="margin-top:18px"><button class="btn block" id="hfGo" type="button">Publish listing</button></p>'
+  +'<p class="note">Listings you create are saved on this device in this preview and appear in Explore right away. Publishing requires the accepted <a href="#/host-agreement">Host Agreement</a>.</p></div>'
+  +'<div><div class="panel"><h2>Hosting on Sleep Over</h2><ul class="checks"><li>You set the nightly price and the cleaning fee.</li><li>Guests pay in Bitcoin, Bitcoin credits, or gold-backed currencies.</li><li>Payout terms are stated only in the <a href="#/host-agreement">Host Agreement</a> — accepted before host status activates — and your own earnings figures appear only in your private <a href="#/dashboard">host dashboard</a>.</li><li>Manage one home or a whole portfolio from the <a href="#/dashboard">host dashboard</a>.</li></ul>'
+  +'<p style="margin-top:14px"><a class="btn gold block" href="#/dashboard">Open your host dashboard</a></p></div>'
+  +'<div class="panel" style="margin-top:18px"><h2>Own a development?</h2><p class="lede">Developments and multi-property portfolios get their own page, their own onboarding, and portfolio tools.</p><p style="margin-top:12px"><a class="btn ghost block" href="#/developers">For Developers &amp; Portfolio Owners</a></p></div></div></div>';
+}
+function pageDevelopers(){
+  return '<section class="devhero"><div class="kicker">For Developers &amp; Portfolio Owners</div>'
+  +'<h1>Your development. <em>Our members.</em></h1>'
+  +'<p class="lede" style="margin-top:12px">You built the development. You own the units. The ordinary way rents them out one lease at a time. Sleep Over is the other door: list your development\u2019s units as curated stays for our members, priced your way, with the booking total shown in Bitcoin before any payment is made. Full host terms are set out in the <a href="#/host-agreement">Host Agreement</a> before any listing activates.</p>'
+  +'<p style="margin-top:20px"><a class="btn gold" href="#/host">List a property now</a> <a class="btn ghost" href="#/dashboard">See the portfolio dashboard</a></p></section>'
+  + previewBanner()
+  +'<div class="cols3">'
+  +'<div class="panel"><h3>Built for portfolios</h3><p class="note" style="font-size:.95rem">One dashboard for every property and every development you own — units grouped by development, bookings per property, totals across the portfolio.</p></div>'
+  +'<div class="panel"><h3>Your rules, per property</h3><p class="note" style="font-size:.95rem">Set the smoker-friendly designation property by property. Where it is on, the gold badge shows and the filter finds it — a clientele most platforms turn away.</p></div>'
+  +'<div class="panel"><h3>Paid in hard money</h3><p class="note" style="font-size:.95rem">Bitcoin, Bitcoin credits, or gold-backed currencies. Payout terms are stated only in the Host Agreement, and a host\u2019s own figures appear only in the private host dashboard.</p></div></div>'
+  +'<section class="light"><div class="kicker">How it works</div><h2>From development to listed in four steps</h2><ol class="steps"><li><b>Talk to our team</b> — a concierge-style onboarding call with Omni-Present Solutions. We learn the development, the unit mix, and your rules.</li><li><b>We stage your portfolio</b> — your units are listed under your development\u2019s name, priced your way, with your smoker-friendly designations set per property.</li><li><b>Members book</b> — guests are members of the marketplace, the same standard as any fine residence program.</li><li><b>Bookings show the total</b> — every booking shows the full guest total in Bitcoin before payment.</li></ol>'
+  +'<p class="note" style="margin-top:12px">This page is an invitation. Sleep Over is in preview: no development or portfolio has been announced as listed, and the sample properties elsewhere in this app are examples only.</p></section>'
+  +'<div class="panel"><h2>Talk to our team</h2><p class="lede">Omni-Present Solutions, Inc. administers Sleep Over. If you own a development or a portfolio of investment properties and want them working as curated stays instead of sitting in the ordinary rental market, start the conversation:</p>'
+  +'<div class="field" style="margin-top:14px"><label for="dvName">Your name / company</label><input id="dvName" type="text"></div>'
+  +'<div class="field"><label for="dvProps">Tell us about the properties</label><textarea id="dvProps" rows="3" placeholder="Development name, city, number of units, anything we should know"></textarea></div>'
+  +'<p><button class="btn gold" id="dvGo" type="button">Request onboarding</button></p>'
+  +'<p class="note" style="margin-top:10px">In this preview your request is noted on this device. At full launch it goes straight to the Omni-Present Solutions team.</p></div>';
+}
+function pageDashboard(){
+  var mine=state.mine;
+  var myIds={}; mine.forEach(function(L){ myIds[L.id]=1; });
+  var myBooks=state.bookings.filter(function(b){ return myIds[b.listingId]; });
+  var earned=myBooks.reduce(function(s,b){ return s+b.hostGets; },0);
+  var gross=myBooks.reduce(function(s,b){ return s+b.total; },0);
+  var devs={}; mine.forEach(function(L){ var d=L.dev||L.host||"Your portfolio"; devs[d]=devs[d]||[]; devs[d].push(L); });
+  var devNames=Object.keys(devs);
+  var stats='<div class="statgrid"><div class="stat"><div class="n">'+mine.length+'</div><div class="l">Properties listed</div></div>'
+  +'<div class="stat"><div class="n">'+devNames.length+'</div><div class="l">Developments / groups</div></div>'
+  +'<div class="stat"><div class="n">'+myBooks.length+'</div><div class="l">Bookings on your properties</div></div>'
+  +'<div class="stat"><div class="n">'+btc(earned)+'</div><div class="l">Your earnings (89%)</div></div>'
+  +'<div class="stat"><div class="n">'+btc(gross)+'</div><div class="l">Gross booked</div></div></div>';
+  var body="";
+  if(!mine.length){ body='<div class="empty">No properties yet on this device. <a href="#/host">List your first property</a> — or if you own a development, start with <a href="#/developers">For Developers</a>.</div>'; }
+  else{
+    body=devNames.map(function(d){
+      var rows=devs[d].map(function(L){
+        var bs=myBooks.filter(function(b){ return b.listingId===L.id; });
+        var e=bs.reduce(function(s,b){ return s+b.hostGets; },0);
+        return '<tr><td><a href="#/listing/'+L.id+'">'+esc(L.title)+'</a>'+(L.smoker?' <span class="bdg smoke">Smoker-friendly</span>':'')+'<br><span class="note">'+esc(L.place)+'</span></td><td>'+btc(L.price)+'</td><td>'+btc(L.price*HOST_SHARE)+'</td><td>'+bs.length+'</td><td>'+btc(e)+'</td></tr>';
+      }).join("");
+      return '<h2 style="margin-top:26px">'+esc(d)+'</h2><div style="overflow-x:auto"><table><tr><th>Property</th><th>Per night</th><th>You keep / night</th><th>Bookings</th><th>Earned (89%)</th></tr>'+rows+'</table></div>';
+    }).join("");
+  }
+  var grev="";
+  if(myBooks.length){
+    grev='<div class="panel" style="margin-top:22px"><h2>Your guests — review them</h2><p class="note">Reviews run both ways on Sleep Over. Your review of a guest appears to that guest on their trips page and here in your private dashboard — never on public pages.</p>'
+    + myBooks.slice().reverse().map(function(b){
+        var hr=hostReviewFor(b.ref);
+        var head='<div style="border-top:1px solid var(--line);padding:14px 0"><b>'+esc(b.guest||"Guest")+'</b> <span class="note">at '+esc(b.title)+' · '+esc(b.checkIn)+' → '+esc(b.checkOut)+' · Ref '+esc(b.ref)+'</span>';
+        if(hr) return head+'<div class="review" style="border-bottom:none;padding-bottom:0"><b>'+"★".repeat(hr.stars)+'</b> '+esc(hr.text)+'<br><span class="note">— Your review of this guest</span></div></div>';
+        return head+'<div class="field" style="margin-top:8px"><label>Rating</label><select data-hrstars="'+esc(b.ref)+'"><option value="5">★★★★★ — 5</option><option value="4">★★★★ — 4</option><option value="3">★★★ — 3</option><option value="2">★★ — 2</option><option value="1">★ — 1</option></select></div>'
+        +'<div class="field"><label>Your review of this guest</label><input type="text" data-hrtext="'+esc(b.ref)+'" placeholder="How was this guest?"></div>'
+        +'<p><button class="btn small" type="button" data-hrgo="'+esc(b.ref)+'">Post guest review</button></p></div>';
+      }).join("")+'</div>';
+  }
+  var fund=incentFund();
+  var fundPanel='<div class="panel" style="margin-top:22px"><h2>Incentives &amp; Awards fund</h2><p class="note">One percent of every booking total across Sleep Over goes into this fund — it pays bonuses and per-diem-style award credits members can spend inside the family: a Sleep Over room, an Excalibur Line ticket, goods in the Mall, a ride. Fund figures appear only here in the back office and in the agreements — never on public pages. Stay insurance (Waivo) is billed separately and is never part of the fund base.</p>'
+  +'<div class="statgrid" style="margin-top:12px"><div class="stat"><div class="n">'+btc(fund.balance)+'</div><div class="l">Fund balance (1% of bookings on this device)</div></div></div>'
+  +(fund.rows.length?'<div style="overflow-x:auto;margin-top:12px"><table><tr><th>Booking</th><th>Stay</th><th>To the fund (1%)</th></tr>'+fund.rows.slice().reverse().map(function(r){ return '<tr><td>'+esc(r.ref)+'</td><td>'+esc(r.title)+'</td><td>'+btc(r.amount)+'</td></tr>'; }).join("")+'</table></div>':'<p class="note" style="margin-top:10px">No bookings yet on this device, so the fund is empty in this preview.</p>')
+  +'<p class="note" style="margin-top:10px">Award credits granted to you appear in your own back office only — see Your trips for any awards on this device.</p></div>';
+  return '<h1 style="margin-top:26px">Host dashboard</h1><p class="lede">Every property and development you manage, in one place. Earnings below are from bookings made on this device in this preview.</p>'+stats+body+grev+fundPanel
+  +'<div class="panel" style="margin-top:22px"><h2>Platform settings</h2><p class="note">Administrator setting for this preview, saved on this device. It appears nowhere on the public pages — guests see this rate only inside the booking panel, per day, when they choose to add stay insurance through Waivo, Sleep Over\u2019s one stay-insurance provider.</p>'
+  +'<div class="field" style="margin-top:14px;max-width:340px"><label for="setInsRate">Stay insurance — price per day (dollars)</label><input id="setInsRate" type="number" step="1" min="1" value="'+getInsRate()+'"></div>'
+  +'<p><button class="btn small" id="setInsGo" type="button">Save insurance rate</button></p>'
+  +'<p class="note" style="margin-top:8px">At the default rate of $50.00 a day, stay insurance totals $100.00 on a 2-night stay and $150.00 on a 3-night stay.</p>'
+  +'<div class="switchrow" style="margin-top:16px"><div style="flex:1"><b>Administrator on this device</b><div class="note">Administrator control for this preview, saved on this device only — there is no separate login system in this build. The 2-night minimum stay applies to everyone except administrators: while this is on, this device may book a 1-night stay. It changes nothing on the public pages, where the minimum stay stays 2 nights.</div></div><span class="switch"><input type="checkbox" id="setAdmin"'+(isAdmin()?' checked':'')+'><span class="tr"></span></span></div></div>'
+  +'<p style="margin-top:22px"><a class="btn" href="#/host">Add a property</a> <a class="btn ghost" href="#/developers">Developer onboarding</a></p>';
+}
+function pageInstall(){
+  return '<h1 style="margin-top:26px">Get the Sleep Over app</h1><p class="lede">Sleep Over installs straight from the web — no app store needed. It lands on your home screen like any other app.</p>'
+  +'<div class="cols" style="margin-top:20px;align-items:start"><div class="panel"><h2>On iPhone (Safari)</h2><ol class="steps"><li>Open Sleep Over in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with the arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> — Sleep Over is now on your home screen.</li></ol></div>'
+  +'<div class="panel"><h2>On Android (Chrome)</h2><ol class="steps"><li>Open Sleep Over in <b>Chrome</b>.</li><li>Tap the <b>⋮ menu</b> in the top corner.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Confirm — Sleep Over installs like a store app.</li></ol></div></div>'
+  +'<p class="note" style="margin-top:16px">Sleep Over is in preview and has not been submitted to any app store yet. The web install above is the way in today, on every phone.</p>';
+}
+function pageConnections(){
+  var apps=[["Excalibur Line","https://champlainflyer.com"],["FinSwap","https://energysc.org"],["Dominion Network","https://emperorjayel-ops.github.io/dominion-network/"],["PMI God\u2019s Eye","https://emperorjayel-ops.github.io/pmi-gods-eye/"],["HIIYAH","https://emperorjayel-ops.github.io/hiiyah-earthnet/"],["Clear Magic Mall","https://emperorjayel-ops.github.io/clear-magic-mall/"]];
+  var rows=apps.map(function(a){ return '<div class="bkrow" style="border-bottom:1px solid var(--line)"><span>'+esc(a[0])+'</span><a href="'+a[1]+'" target="_blank" rel="noopener">Open</a></div>'; }).join("");
+  return '<h1 style="margin-top:26px">Connections</h1><p class="lede">The family of Omni-Present Solutions apps, kept in one place for anyone who goes looking.</p><div class="panel" style="margin-top:18px">'+rows+'</div>';
+}
+
+function agreementFormHTML(kind, rec){
+  var isHost = kind==="host";
+  if(rec){
+    return '<div class="panel" style="margin-top:18px"><h2>Accepted on this device</h2>'
+    +'<p class="lede" style="color:var(--ink)">Accepted by <b>'+esc(rec.name)+'</b> on '+esc(String(rec.acceptedAt).slice(0,10))+'.</p>'
+    +'<p class="note" style="margin-top:8px">This acceptance is recorded on this device only (in this browser\u2019s local storage). It has not been sent to a server, and '+(isHost?'host':'guest')+' status is active on this device only in this preview.</p></div>';
+  }
+  return '<div class="panel ivory" style="margin-top:18px"><h2 style="color:var(--inkd)">Accept this agreement</h2>'
+  +'<div class="field"><label for="agName">Full name</label><input id="agName" type="text" autocomplete="name" placeholder="Your full name"></div>'
+  +'<label style="display:flex;gap:10px;align-items:flex-start;color:var(--inkd);font-weight:500"><input type="checkbox" id="agCheck" style="width:auto;margin-top:4px"> <span>I have read this '+(isHost?'Host':'Membership')+' Agreement and I accept its terms.</span></label>'
+  +'<p style="margin-top:16px"><button class="btn block" id="agGo" type="button">Accept agreement</button></p>'
+  +'<p class="note" style="margin-top:10px">Acceptance is recorded on this device only (in this browser\u2019s local storage) and is labeled as such. It is not sent to a server in this preview. '+(isHost?'Host':'Guest')+' status activates on this device only after acceptance is complete.</p></div>';
+}
+function pageMembershipAgreement(){
+  var rec=memberAgreement();
+  return '<h1 style="margin-top:26px">Membership Agreement</h1>'
+  +'<p class="lede">The guest sign-up agreement for Sleep Over. This is the page where guest terms live — they are not shown on the public pages.</p>'
+  + previewBanner()
+  +'<div class="panel"><h2>Terms for guests</h2><ul class="checks">'
+  +'<li><b>The marketplace.</b> Sleep Over is a members\u2019 marketplace administered by Omni-Present Solutions, Inc. The platform owns no houses. Properties are listed by hosts; listings marked \u201cSample listing\u201d are examples only, and no real property is offered yet in this preview.</li>'
+  +'<li><b>What a guest pays.</b> A guest pays the nightly price for the number of nights booked, plus the cleaning fee shown on the listing. The minimum stay is 2 nights; the platform\u2019s administrators are the only exception to that minimum. The booking panel shows the nightly price, the cleaning fee, any first-stay discount, and the total before you reserve, and the total shown is the total charged for the stay.</li>'
+  +'<li><b>Stay insurance — through Waivo (optional, at booking only).</b> Sleep Over has one stay-insurance provider: <b>Waivo</b>. No other provider is offered, and there is no provider choice to make. When booking, a guest may add Waivo cover for the stay, the way cover is added to a rental car: it is priced per day at the platform rate shown in the booking panel ('+usd(getInsRate())+' a day at the current rate) and charged for each night booked, so it totals '+usd(getInsRate()*2)+' on a 2-night stay and '+usd(getInsRate()*3)+' on a 3-night stay. Waivo is a damage waiver program in lieu of a deposit: it covers accidental and intentional guest damage, pet damage, and guest theft, with no deductible. It is a damage waiver, not a liability insurance policy. It is billed at booking, separately from the stay total, and it never appears in listing prices. Plainly stated: Waivo is the program Sleep Over is bringing in — no signed contract or bound coverage is claimed today, and cover applies under the Waivo program terms once the program is in place.</li>'
+  +'<li><b>Cancellation.</b> Cancel 24 hours or more before check-in and the principal — the stay price (the nightly price for the nights booked, less any first-stay discount) — is refunded in full. Cancel inside 24 hours of check-in, or do not show up, and about 30% of the stay price is forfeited and the rest of the principal is refunded. In all cases, taxes, service fees (including the cleaning fee), and the Waivo stay insurance charge are non-refundable. The full text is on the <a href="#/cancellation">Cancellation Policy</a> page, and a trip is cancelled from <a href="#/trips">Your trips</a>.</li>'
+  +'<li><b>Guest screening.</b> Before a booking is completed, the guest completes Sleep Over\u2019s screening step in the booking flow: typing the guest\u2019s full name as it appears on the guest\u2019s government ID and confirming that the ID matches that name. The name must match the name on this Membership Agreement. At this stage the screening step is the guest\u2019s own ID confirmation; document upload and third-party verification arrive with the full launch.</li>'
+  +'<li><b>Reviews run both ways.</b> After a stay, guests review the home and the host, and hosts review their guests. A guest\u2019s review of a home appears on the listing; a host\u2019s review of a guest appears to that guest on their trips page and in the host\u2019s private dashboard — not on public pages.</li>'
+  +'<li><b>First stay — 33% off.</b> A guest\u2019s first stay booked on Sleep Over is 33% off the nightly-price subtotal. The cleaning fee is not discounted. The discount is applied automatically in the booking panel.</li>'
+  +'<li><b>Incentives &amp; Awards.</b> Sleep Over keeps an Incentives &amp; Awards fund, funded from bookings across the platform. The fund pays bonuses and per-diem-style award credits to members; credits can be spent inside the family \u2014 a Sleep Over room, an Excalibur Line ticket, goods in Clear Magic Mall, a ride on Omni Rides. Any awards granted to you appear only in your own back office (Your trips), never on public pages.</li>'
+  +'<li><b>How a guest pays.</b> Payment is made in the currency chosen at booking: Bitcoin, Bitcoin credits, or a gold-backed currency.</li>'
+  +'<li><b>The stay itself.</b> Guests follow the house rules on the listing, respect the property\u2019s guest limit, and note the listing\u2019s smoker-friendly designation: where a listing carries the gold Smoker-friendly badge, smoking is welcome as set by the host; where it does not, smoking is not permitted inside.</li>'
+  +'<li><b>Bookings in this preview.</b> Bookings are saved on this device only, under a booking reference shown at confirmation. Exact property addresses are shared with the guest after a booking is confirmed.</li>'
+  +'<li><b>Acceptance and activation.</b> Guest (member) status activates only after this agreement is accepted below, with the acceptance checkbox ticked and your name entered.</li>'
+  +'</ul></div>'
+  + agreementFormHTML("member", rec);
+}
+function pageHostAgreement(){
+  var rec=hostAgreementRec();
+  return '<h1 style="margin-top:26px">Host Agreement</h1>'
+  +'<p class="lede">The host sign-up agreement for Sleep Over. This is the page where host payout terms live — they are not shown on the public pages, on listing cards, or in the booking panel. A host\u2019s own earnings figures appear only in the private host dashboard.</p>'
+  + previewBanner()
+  +'<div class="panel"><h2>Terms for hosts</h2><ul class="checks">'
+  +'<li><b>The marketplace.</b> Sleep Over is a members\u2019 marketplace administered by Omni-Present Solutions, Inc. The platform owns no houses. A host lists only property the host has the right to list, and sets the nightly price, the cleaning fee, the house rules, and the property details shown on the listing.</li>'
+  +'<li><b>Platform share, host payout, and the Incentives &amp; Awards fund.</b> Each booking total splits three ways: the host payout is 89% of the booking total, the platform share is 10%, and 1% goes into the Incentives &amp; Awards fund. The booking total is the nightly price for the nights booked, less any first-stay discount (see below), plus the cleaning fee.</li>'
+  +'<li><b>The Incentives &amp; Awards fund.</b> The 1% fund pays bonuses and per-diem-style award credits to members. Award credits can be spent inside the family of Omni-Present Solutions apps — a Sleep Over room, an Excalibur Line ticket, goods in Clear Magic Mall, a ride on Omni Rides — so the money keeps moving across the family and members see what else they can take advantage of. A member\\u2019s own awards appear only in that member\\u2019s own back office, never on public pages.</li>'
+  +'<li><b>How hosts are paid.</b> Host payouts are made in Bitcoin, Bitcoin credits, or gold-backed currencies, matching the currency the guest paid in.</li>'
+  +'<li><b>Stay insurance is separate — and it is Waivo.</b> Sleep Over\u2019s one stay-insurance provider is Waivo, a damage waiver program in lieu of a deposit; no other provider is offered. Stay insurance a guest chooses to add at booking is billed to the guest separately, per day, and is not part of the booking total the platform share and host payout are calculated on.</li>'
+  +'<li><b>Cancellations and refunds.</b> Guest cancellations follow the <a href="#/cancellation">Cancellation Policy</a>: 24 hours or more before check-in, the stay price (principal) is refunded to the guest in full; inside 24 hours or a no-show, about 30% of the stay price is forfeited and the rest of the principal is refunded. Taxes, service fees, and the Waivo stay insurance charge are non-refundable in all cases. Host payouts are calculated on what the guest actually paid after any refund under that policy.</li>'
+  +'<li><b>Reviews run both ways.</b> Guests review homes and hosts on the listing; hosts review their guests from the host dashboard. A host\u2019s review of a guest is shown to that guest on their trips page and in the host dashboard — it is not posted on public pages.</li>'
+  +'<li><b>First-stay promotion — 33% off.</b> A guest\u2019s first stay booked on Sleep Over is 33% off the nightly-price subtotal; the cleaning fee is not discounted. Because the promotion lowers the booking total, the 89% host payout, the 10% platform share, and the 1% Incentives &amp; Awards fund contribution on a first stay are calculated on that reduced booking total.</li>'
+  +'<li><b>Smoker-friendly designation.</b> The host decides, property by property, whether a property is smoker-friendly. Where it is on, the listing carries the gold Smoker-friendly badge and appears in the smoker-friendly filter; the host\u2019s house rules state the smoking terms for the property.</li>'
+  +'<li><b>Private dashboard.</b> The host\u2019s own earnings figures are shown only in the private host dashboard, not on public pages.</li>'
+  +'<li><b>Listings in this preview.</b> Listings and bookings are saved on this device only in this preview. Listings a host creates appear in Explore on this device right away once host status is active.</li>'
+  +'<li><b>Acceptance and activation.</b> Host (provider) status activates only after this agreement is accepted below, with the acceptance checkbox ticked and your name entered.</li>'
+  +'</ul></div>'
+  + agreementFormHTML("host", rec);
+}
+function pageCancellation(){
+  return '<h1 style="margin-top:26px">Cancellation Policy</h1>'
+  +'<p class="lede">Sleep Over\u2019s standard cancellation policy — the same for every stay, stated plainly. Sleep Over does not keep a guest\u2019s stay price for a stay that does not happen; what is non-refundable is named below, in the open.</p>'
+  +'<div class="panel" style="margin-top:18px"><h2>The policy</h2><ul class="checks">'
+  +'<li><b>The principal is the stay price.</b> The principal is the nightly price for the nights booked, less any first-stay discount. Everything else a guest pays on top of the principal — taxes, service fees (the cleaning fee is a service fee), and the Waivo stay insurance charge — is treated separately, below.</li>'
+  +'<li><b>Cancel 24 hours or more before check-in — the principal is refunded in full.</b> Cancel at least 24 hours before your check-in day and 100% of the principal (the stay price) comes back to you.</li>'
+  +'<li><b>Cancel inside 24 hours, or no-show — about 30% of the stay price is forfeited.</b> Cancel less than 24 hours before check-in, or do not show up, and roughly 30% of the stay price is forfeited; the rest of the principal — about 70% — comes back to you.</li>'
+  +'<li><b>Taxes, service fees, and stay insurance are non-refundable in all cases.</b> Whatever the cancellation timing, taxes, service fees (including the cleaning fee), and the Waivo stay insurance charge are not refunded. The Waivo charge is not refunded even when the principal is refunded in full.</li>'
+  +'<li><b>How to cancel.</b> Open <a href="#/trips">Your trips</a> and cancel the trip there. The refund is figured from the time you cancel against your check-in day, at the terms above, and the figures are shown on the cancelled trip.</li>'
+  +'<li><b>Hosts and payouts.</b> Host payouts are calculated on what the guest actually paid after any refund under this policy.</li>'
+  +'</ul>'
+  +'<p class="note" style="margin-top:10px">In this preview, bookings and cancellations are saved on this device only, and the refund figures are recorded on the booking on this device.</p></div>'
+  +'<p style="margin-top:18px"><a class="btn" href="#/trips">Your trips</a> <a class="btn ghost" href="#/">Keep exploring</a></p>';
+}
+function pageConfirmed(ref){
+  var b=null; for(var i=0;i<state.bookings.length;i++) if(state.bookings[i].ref===ref) b=state.bookings[i];
+  if(!b) return '<div class="empty">No booking with that reference on this device. <a href="#/trips">See your trips</a></div>';
+  return '<div style="text-align:center;margin-top:40px"><div class="kicker">You\u2019re booked</div><h1>'+esc(b.title)+'</h1>'
+  +'<p class="lede" style="margin:10px auto">'+esc(b.place)+' · '+esc(b.checkIn)+' → '+esc(b.checkOut)+' · '+b.n+' nights · '+b.guests+' guests</p>'
+  +'<p style="font-family:var(--serif);font-size:1.6rem;color:var(--gold)">'+esc(b.ref)+'</p></div>'
+  +'<div class="panel ivory" style="max-width:520px;margin:24px auto"><h2 style="color:var(--inkd)">Price, in full</h2>'
+  +'<div class="bkrow"><span>Stay subtotal</span><span>'+btc(b.sub)+'</span></div>'
+  +(b.disc>0?'<div class="bkrow"><span class="disc" style="color:#1d7a44">First stay — 33% off</span><span style="color:#1d7a44">−'+btc(b.disc)+'</span></div>':'')
+  +'<div class="bkrow"><span>Cleaning fee</span><span>'+btc(b.clean)+'</span></div>'
+  +(b.insTotal>0?'<div class="bkrow"><span>Stay insurance (Waivo) — '+usd(b.insPerDay)+' × '+b.n+' nights (added at booking, billed separately)</span><span>'+usd(b.insTotal)+'</span></div>':'')
+  +'<div class="bkrow tot"><span>Total ('+esc(b.pay)+')</span><span>'+btc(b.total)+'</span></div>'
+  +'<p class="note" style="margin-top:10px">Need to cancel? Cancel from <a href="#/trips" style="color:var(--gold2)">Your trips</a> — 24 hours or more before check-in, the stay price is refunded in full; inside 24 hours, about 30% of the stay price is forfeited. Taxes, fees, and stay insurance are non-refundable. <a href="#/cancellation" style="color:var(--gold2)">Cancellation Policy</a></p>'
+  +(b.smoker?'<p style="margin-top:8px"><span class="bdg smoke">Smoker-friendly stay</span></p>':'')
+  +'<p class="note" style="margin-top:10px">Saved on this device. Show reference '+esc(b.ref)+' to your host, '+esc(b.host)+'.</p></div>'
+  +'<p style="text-align:center"><a class="btn" href="#/trips">See it in Your trips</a> <a class="btn ghost" href="#/">Keep exploring</a></p>';
+}
+/* ---------- router ---------- */
+function bindHearts(root){
+  var hs=(root||document).querySelectorAll("[data-wish]");
+  for(var i=0;i<hs.length;i++) hs[i].addEventListener("click",function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    var on=toggleWish(this.getAttribute("data-wish"));
+    this.classList.toggle("on",on);
+    toast(on?"Saved to your wishlist":"Removed from your wishlist");
+  });
+}
+function setNav(name){
+  var links=document.querySelectorAll("#topnav a");
+  for(var i=0;i<links.length;i++) links[i].classList.toggle("on",links[i].getAttribute("data-nav")===name);
+}
+function render(){
+  var h=(location.hash||"#/").slice(1); var parts=h.split("/").filter(function(x){ return x!==""; });
+  var view=$("view"); var nav="explore", html="";
+  if(parts.length===0){ html=pageExplore(); nav="explore"; }
+  else if(parts[0]==="search"){ html=pageSearch(); nav="search"; }
+  else if(parts[0]==="listing"&&parts[1]){ html=pageListing(parts[1]); nav="explore"; }
+  else if(parts[0]==="trips"){ html=pageTrips(); nav="trips"; }
+  else if(parts[0]==="wishlist"){ html=pageWishlist(); nav="wishlist"; }
+  else if(parts[0]==="host"){ html=pageHost(); nav="host"; }
+  else if(parts[0]==="developers"){ html=pageDevelopers(); nav="developers"; }
+  else if(parts[0]==="dashboard"){ html=pageDashboard(); nav="host"; }
+  else if(parts[0]==="install"){ html=pageInstall(); nav="install"; }
+  else if(parts[0]==="connections"){ html=pageConnections(); nav=""; }
+  else if(parts[0]==="cancellation"){ html=pageCancellation(); nav=""; }
+  else if(parts[0]==="membership-agreement"){ html=pageMembershipAgreement(); nav=""; }
+  else if(parts[0]==="host-agreement"){ html=pageHostAgreement(); nav="host"; }
+  else if(parts[0]==="confirmed"&&parts[1]){ html=pageConfirmed(parts[1]); nav="trips"; }
+  else { html=pageExplore(); nav="explore"; }
+  view.innerHTML=html; setNav(nav); bindHearts(view);
+  window.scrollTo(0,0);
+  if(parts.length===0){
+    var chips=view.querySelectorAll("[data-cat]");
+    for(var i=0;i<chips.length;i++) chips[i].addEventListener("click",function(){ curCat=this.getAttribute("data-cat"); render(); });
+    var f=$("heroSearch");
+    if(f) f.addEventListener("submit",function(ev){ ev.preventDefault();
+      var q=$("hsWhere").value.trim(), g=$("hsGuests").value;
+      location.hash="#/search";
+      setTimeout(function(){ if($("sfQ")){ $("sfQ").value=q; if(+g>1) $("sfGuests").value=g; runSearch(); } },30);
+    });
+  }
+  if(parts[0]==="search"){
+    $("sfPrice").addEventListener("input",function(){ $("sfPriceVal").textContent="up to "+btc(+this.value); });
+    $("sfPriceVal").textContent="up to "+btc(+$("sfPrice").value);
+    $("sfGo").addEventListener("click",runSearch);
+    runSearch();
+  }
+  if(parts[0]==="listing"&&parts[1]){
+    var L=listingById(parts[1]);
+    if(L){
+      var upd=function(){ paintBreak(L); };
+      $("bkIn").addEventListener("change",upd); $("bkOut").addEventListener("change",upd);
+      if($("bkIns")) $("bkIns").addEventListener("change",upd);
+      $("bkWish").addEventListener("click",function(){ var on=toggleWish(L.id); this.textContent=on?"♥ Saved to wishlist":"♡ Save to wishlist"; toast(on?"Saved to your wishlist":"Removed from your wishlist"); });
+      var rvBtn=$("rvGo");
+      if(rvBtn) rvBtn.addEventListener("click",function(){
+        var nm=$("rvName").value.trim(), tx=$("rvText").value.trim();
+        if(!nm){ toast("Enter your name to post a review."); return; }
+        if(!tx){ toast("Write a few words about the stay first."); return; }
+        var r=addReview(L.id,+$("rvStars").value,tx,nm);
+        if(!r){ toast("That review could not be posted."); return; }
+        toast("Review posted — thank you.");
+        render();
+      });
+      $("bkGo").addEventListener("click",function(){
+        if(!memberAgreement()){ toast("Accept the Membership Agreement first — guest status activates there."); location.hash="#/membership-agreement"; return; }
+        var ci=$("bkIn").value, co=$("bkOut").value, g=+$("bkGuests").value||1;
+        if(!ci||!co||nightsBetween(ci,co)<=0){ toast("Pick your check-in and check-out dates first."); return; }
+        if(nightsBetween(ci,co)<minNights()){ toast(isAdmin()?"Sleep Over stays are 1 night minimum for administrators on this device.":"Sleep Over stays are 2 nights minimum — add a night to your stay."); return; }
+        if(g>L.cap){ toast("This place sleeps "+L.cap+"."); return; }
+        var sname=$("bkScreenName").value.trim();
+        if(!sname){ toast("Guest screening: type your full name as it appears on your ID."); return; }
+        if(!$("bkScreenId").checked){ toast("Guest screening: confirm your ID matches that name."); return; }
+        var ma=memberAgreement();
+        if(ma && sname.toLowerCase()!==String(ma.name).toLowerCase()){ toast("Screening name must match your Membership Agreement name ("+ma.name+")."); return; }
+        var b=createBooking(L.id,ci,co,g,$("bkPay").value, $("bkIns") && $("bkIns").checked, sname);
+        if(!b){ toast("That booking could not be made."); return; }
+        location.hash="#/confirmed/"+b.ref;
+      });
+    }
+  }
+  if(parts[0]==="host"){
+    $("hfGo").addEventListener("click",function(){
+      if(!hostAgreementRec()){ toast("Accept the Host Agreement first — host status activates there."); location.hash="#/host-agreement"; return; }
+      var title=$("hfTitle").value.trim(), place=$("hfPlace").value.trim(), host=$("hfHost").value.trim(), price=+$("hfPrice").value;
+      if(!title||!place||!host||!(price>0)){ toast("Give your property a title, a location, a host name, and a nightly price."); return; }
+      var amen=[]; var boxes=document.querySelectorAll(".hfAmen");
+      for(var i=0;i<boxes.length;i++) if(boxes[i].checked) amen.push(boxes[i].value);
+      var rules=$("hfRules").value.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+      var L=createListing({title:title,place:place,host:host,dev:$("hfDev").value.trim(),hostType:$("hfDev").value.trim()?"Development":"Member host",type:$("hfType").value,cat:$("hfCat").value,price:price,clean:+$("hfClean").value||0,cap:+$("hfCap").value||1,beds:+$("hfBeds").value||0,baths:+$("hfBaths").value||1,grad:+$("hfGrad").value,amen:amen,rules:rules,desc:$("hfDesc").value.trim(),smoker:$("hfSmoker").checked,f420:$("hf420").checked,pet:$("hfPet").checked});
+      toast("Listed — find it in Explore and in your dashboard.");
+      location.hash="#/listing/"+L.id;
+    });
+  }
+  if(parts[0]==="trips"){
+    var cBtns=view.querySelectorAll("[data-cancel]");
+    for(var ci2=0;ci2<cBtns.length;ci2++) cBtns[ci2].addEventListener("click",function(){
+      var r=cancelBooking(this.getAttribute("data-cancel"));
+      if(!r){ toast("That trip could not be cancelled."); return; }
+      toast(r.full?"Trip cancelled — stay price refunded in full ("+btc(r.stayBack)+"). Taxes, fees, and stay insurance are non-refundable.":"Trip cancelled — about 30% of the stay price forfeited; "+btc(r.stayBack)+" of the stay price refunded. Taxes, fees, and stay insurance are non-refundable.");
+      render();
+    });
+  }
+  if(parts[0]==="dashboard"){
+    var hrBtns=view.querySelectorAll("[data-hrgo]");
+    for(var hi=0;hi<hrBtns.length;hi++) hrBtns[hi].addEventListener("click",function(){
+      var ref=this.getAttribute("data-hrgo");
+      var st=view.querySelector('[data-hrstars="'+ref+'"]'), tx=view.querySelector('[data-hrtext="'+ref+'"]');
+      var txt=tx?tx.value.trim():"";
+      if(!txt){ toast("Write a few words about this guest first."); return; }
+      var bk=null; for(var j=0;j<state.bookings.length;j++) if(state.bookings[j].ref===ref) bk=state.bookings[j];
+      var r=addHostReview(ref, st?+st.value:5, txt, bk?bk.host:"Host");
+      if(!r){ toast("That review could not be posted."); return; }
+      toast("Guest review posted — it appears on that guest\u2019s trips page.");
+      render();
+    });
+  }
+  if(parts[0]==="membership-agreement"||parts[0]==="host-agreement"){
+    var kind=parts[0]==="host-agreement"?"host":"member";
+    var agBtn=$("agGo");
+    if(agBtn) agBtn.addEventListener("click",function(){
+      var nm=$("agName").value.trim();
+      if(!nm){ toast("Enter your full name to accept."); return; }
+      if(!$("agCheck").checked){ toast("Tick the acceptance checkbox to accept."); return; }
+      acceptAgreement(kind,nm);
+      toast("Agreement accepted on this device — "+(kind==="host"?"host":"guest")+" status is active on this device.");
+      render();
+    });
+  }
+  if(parts[0]==="dashboard"){
+    var insBtn=$("setInsGo");
+    if(insBtn) insBtn.addEventListener("click",function(){
+      var v=setInsRate($("setInsRate").value);
+      toast("Stay insurance rate saved — "+usd(v)+" per day.");
+      render();
+    });
+    var admBox=$("setAdmin");
+    if(admBox) admBox.addEventListener("change",function(){
+      var on=setAdmin(this.checked);
+      toast(on?"Administrator on this device — you may book a 1-night stay.":"Administrator off on this device — the 2-night minimum applies.");
+      render();
+    });
+  }
+  if(parts[0]==="developers"){
+    $("dvGo").addEventListener("click",function(){
+      if(!$("dvName").value.trim()){ toast("Tell us your name or company first."); return; }
+      toast("Request noted — the Omni-Present Solutions team will be in touch at full launch.");
+      $("dvName").value=""; $("dvProps").value="";
+    });
+  }
+}
+window.addEventListener("hashchange",render);
+window.addEventListener("scroll",function(){ var b=$("toTop"); if(b) b.classList.toggle("show",window.scrollY>600); });
+$("toTop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+render();
+</script>
+<footer class="seo-about" style="padding:16px 20px;font-size:14px;line-height:1.55;opacity:.85"><p>Sleep Over is a vacation rental and short-term stay marketplace for curated homes and development properties: search stays, filter for smoker-friendly homes, see the host's nightly price up front, and book with Bitcoin. Hosts list properties — including development and portfolio owners listing units — from the host agreement.</p><p>Created by OPS' Broker — Omni-Present Solutions, Inc., Fort Valley, Georgia.</p></footer>
+</body>
+</html>
