@@ -179,7 +179,7 @@ ol.steps{margin:10px 0 0 20px}ol.steps li{margin:.45rem 0}
 <meta name="twitter:title" content="Sleep Over | Vacation Rentals &amp; Smoker-Friendly Stays — Book with Bitcoin" />
 <meta name="twitter:description" content="Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit — add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin." />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sleep Over", "description": "Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit \u2014 add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}}</script>
-</head>
+<style id="sleep-pass5-cap">@media (max-width:640px){#exploreGrid.capped .grid>:nth-child(n+7){display:none}}#exploreGrid .more-toggle{width:100%;margin-top:12px;min-height:44px}</style></head>
 <body>
 <header>
   <div class="hbar">
@@ -1128,5 +1128,6 @@ renderPile();
 </script>
 <!-- ===== /Goddess seat ===== -->
 
+<script id="sleep-pass5-cap-js">(function(){function fit(){var g=document.getElementById("exploreGrid");if(!g)return;var cards=g.querySelectorAll(".grid > *");if(cards.length<=6||g.querySelector(".more-toggle"))return;g.classList.add("capped");var btn=document.createElement("button");btn.type="button";btn.className="btn ghost more-toggle";btn.textContent="Show all "+cards.length+" stays";btn.onclick=function(){var capped=g.classList.toggle("capped");btn.textContent=capped?"Show all "+cards.length+" stays":"Show fewer stays";};g.appendChild(btn);}new MutationObserver(fit).observe(document.body,{childList:true,subtree:true});fit();})();</script>
 </body>
 </html>
