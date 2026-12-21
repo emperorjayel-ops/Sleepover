@@ -192,6 +192,7 @@ ol.steps{margin:10px 0 0 20px}ol.steps li{margin:.45rem 0}
       <a href="#/host" data-nav="host">Become a host</a>
       <a href="#/developers" data-nav="developers">For Developers</a>
       <a href="#/tartarian" data-nav="tartarian">Tartarian Trade Show</a>
+      <a href="#/travel" data-nav="travel">Travel</a>
       <a href="#/install" data-nav="install">Get the app</a>
       <a href="#/account" data-nav="account">Account</a>
     </nav>
@@ -199,7 +200,7 @@ ol.steps{margin:10px 0 0 20px}ol.steps li{margin:.45rem 0}
 </header>
 <main class="wrap" id="view"></main>
 <footer>
-  <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="#/connections">Connections</a> · <a href="privacy.html">Privacy Policy</a></div>
+  <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="#/connections">Connections</a> · <a href="privacy.html">Privacy Policy</a> · <a href="#/travel">Travel</a></div>
   <div style="margin-top:6px">Sleep Over — a members' marketplace. The platform owns no houses. · Created by OPS' Broker</div>
   <div style="margin-top:6px"><a href="#/membership-agreement">Membership Agreement</a> · <a href="#/host-agreement">Host Agreement</a> · <a href="#/cancellation">Cancellation Policy</a> · <a href="#/tartarian">Tartarian World Market Trade Show</a></div>
   <div style="margin-top:8px;font-size:.78rem;line-height:1.5">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
@@ -447,6 +448,19 @@ function previewBanner(){
   return '<div class="banner"><b>Preview:</b> Sleep Over is being built out. Every property shown is a <b>sample listing</b> so you can see exactly how Sleep Over works — no real homes, developments, or hosts are listed yet, and bookings are saved on this device only.</div>';
 }
 var curCat="All";
+function tripBarHTML(){
+  return '<section class="panel" style="margin-top:24px"><div class="kicker">Plan your trip \u2014 before you browse</div>'
+  +'<h2 style="font-size:1.35rem">Where are you going?</h2>'
+  +'<p class="note" style="margin:4px 0 14px">Tell us the city and state, and how many days \u2014 we\u2019ll line up the stays, plus the flights, tours, and airport rides around them.</p>'
+  +'<form class="searchbar" id="tripSearch" style="margin:0;box-shadow:none">'
+  +'<div class="seg"><label for="tsWhere">Destination</label><input id="tsWhere" type="text" placeholder="City, state"></div>'
+  +'<div class="seg"><label for="tsIn">Check in</label><input id="tsIn" type="date"></div>'
+  +'<div class="seg"><label for="tsOut">Check out</label><input id="tsOut" type="date"></div>'
+  +'<div class="seg"><label for="tsNights">Nights</label><input id="tsNights" type="number" min="2" max="90" placeholder="How many days"></div>'
+  +'<div class="seg"><label for="tsGuests">Guests</label><input id="tsGuests" type="number" min="1" max="16" value="2"></div>'
+  +'<button class="btn" type="submit" style="align-self:center">Search stays</button></form>'
+  +'<p style="margin-top:16px"><a class="btn gold" href="#/transfers">Book an airport ride to your stay</a> <a class="btn ghost" href="#/travel">Flights, tours &amp; luggage storage</a></p></section>';
+}
 function pageExplore(){
   var list=applyFilters(allListings(),{cat:curCat});
   var chips=CATS.map(function(c){ var cls="chip"+(c===curCat?" on":"")+(c==="Smoker-friendly"?" smoke":""); return '<button class="'+cls+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'; }).join("");
@@ -459,6 +473,7 @@ function pageExplore(){
   +'<div class="seg"><label for="hsGuests">Guests</label><input id="hsGuests" type="number" min="1" max="16" value="2"></div>'
   +'<button class="btn" type="submit" style="align-self:center">Search</button></form>'
   +'<p class="note">First stay? <b style="color:var(--gold)">33% off</b> — applied automatically at booking. · <b style="color:var(--gold)">No deposit necessary</b> — Waivo stay insurance at booking instead. · Every stay is 2 nights minimum. · <a href="#/search">Advanced search &amp; filters</a></p></section>'
+  + tripBarHTML()
   + previewBanner()
   +'<div class="chips">'+chips+'</div>'
   +'<div id="exploreGrid">'+gridHTML(list)+'</div>'
@@ -758,6 +773,34 @@ function pageTartarian(){
   +'<p class="note" style="margin:0">All rights reserved to Honorable Jay Ladon Dickey Senior.</p></div>';
 }
 
+function compPanelHTML(){
+  return '<div class="panel" style="margin-top:18px"><h2>Flight delayed or cancelled?</h2>'
+  +'<p class="note" style="margin:6px 0 12px">You may be owed compensation. These services check your flight and run the claim for you.</p>'
+  +'<div class="bkrow" style="border-bottom:1px solid var(--line)"><span>AirHelp</span><a href="https://airhelp.tpx.lu/9SB87l7Y" target="_blank" rel="noopener">Open</a></div>'
+  +'<div class="bkrow"><span>Compensair</span><a href="https://compensair.tpx.lu/2z1iGRdm" target="_blank" rel="noopener">Open</a></div></div>';
+}
+function pageTravel(){
+  var tours=[["Klook","https://klook.tpx.lu/JeKPqigx"],["Tiqets","https://tiqets.tpx.lu/uQzcQD4e"],["Go City","https://gocity.tpx.lu/sLVavgUH"],["WeGoTrip","https://wegotrip.tpx.lu/UBBLcQ1Z"],["KKday","https://kkday.tpx.lu/vdWQuGPw"]];
+  var rows=tours.map(function(a){ return '<div class="bkrow" style="border-bottom:1px solid var(--line)"><span>'+a[0]+'</span><a href="'+a[1]+'" target="_blank" rel="noopener">Open</a></div>'; }).join("");
+  return '<h1 style="margin-top:26px">Travel</h1>'
+  +'<p class="lede">The rest of the trip, booked through Sleep Over\u2019s travel partners. You search, book, and pay on the partner\u2019s site \u2014 Sleep Over just lines them up for you.</p>'
+  +'<div class="panel" style="margin-top:18px"><h2>Flights</h2><p class="note" style="margin:6px 0 12px">Compare fares on hundreds of airlines worldwide through our travel partner Aviasales.</p><a class="btn" href="https://aviasales.tpx.lu/KjYqn2N6" target="_blank" rel="noopener">Search flights</a></div>'
+  +'<div class="panel" style="margin-top:18px"><h2>Tours &amp; activities</h2>'+rows+'</div>'
+  +'<div class="panel" style="margin-top:18px"><h2>Luggage storage</h2><div class="bkrow"><span>Radical Storage \u2014 drop your bags near the station or the sights</span><a href="https://radicalstorage.tpx.lu/ngnPNTzR" target="_blank" rel="noopener">Open</a></div></div>'
+  +'<div class="panel" style="margin-top:18px"><h2>Airport rides</h2><p class="note" style="margin:6px 0 12px">Book a ride from the airport straight to your place of stay \u2014 ahead of time, or when you land.</p><a class="btn gold" href="#/transfers">Book an airport ride</a></div>'
+  + compPanelHTML();
+}
+function pageTransfers(){
+  var rides=[["Kiwitaxi","https://kiwitaxi.tpx.lu/bU7elrvB"],["Welcome Pickups","https://tpx.lu/SpXpSnyP"],["GetTransfer","https://gettransfer.tpx.lu/DKvvzeVx"],["intui.travel","https://intui.tpx.lu/kQ76dYcZ"]];
+  var rows=rides.map(function(a){ return '<div class="bkrow" style="border-bottom:1px solid var(--line)"><span>'+a[0]+'</span><a href="'+a[1]+'" target="_blank" rel="noopener">Open</a></div>'; }).join("");
+  return '<h1 style="margin-top:26px">Airport rides</h1>'
+  +'<p class="lede">Book a ride from the airport to your place of stay <strong>before you get there</strong> \u2014 or book it when you land. Your driver meets you at arrivals and takes you straight to where you\u2019re sleeping over.</p>'
+  +'<div class="panel" style="margin-top:18px"><h2>Book your ride</h2>'+rows
+  +'<p class="note" style="margin-top:10px">You book and pay on the partner\u2019s site; your confirmation comes from them.</p></div>'
+  + compPanelHTML()
+  +'<p style="margin-top:18px"><a class="btn ghost" href="#/travel">More travel \u2014 flights, tours &amp; storage</a> <a class="btn ghost" href="#/">Back to stays</a></p>';
+}
+
 function pageNotFound(){
   return '<h1 style="margin-top:26px">That page isn\u2019t in this app</h1>'
   +'<p class="lede">The address you followed doesn\u2019t match any page here. <a href="#/"><strong>Go to the Home page</strong></a> \u2014 every page is one tap from there.</p>';
@@ -885,6 +928,8 @@ function render(){
   else if(parts[0]==="dashboard"){ html=pageDashboard(); nav="host"; }
   else if(parts[0]==="install"){ html=pageInstall(); nav="install"; }
   else if(parts[0]==="tartarian"){ html=pageTartarian(); nav="tartarian"; }
+  else if(parts[0]==="travel"){ html=pageTravel(); nav="travel"; }
+  else if(parts[0]==="transfers"){ html=pageTransfers(); nav="travel"; }
   else if(parts[0]==="connections"){ html=pageConnections(); nav=""; }
   else if(parts[0]==="cancellation"){ html=pageCancellation(); nav=""; }
   else if(parts[0]==="membership-agreement"){ html=pageMembershipAgreement(); nav=""; }
@@ -902,6 +947,18 @@ function render(){
       location.hash="#/search";
       setTimeout(function(){ if($("sfQ")){ $("sfQ").value=q; if(+g>1) $("sfGuests").value=g; runSearch(); } },30);
     });
+    var tf=$("tripSearch");
+    if(tf){
+      var syncN=function(){ var i=$("tsIn").value, o=$("tsOut").value; if(i&&o){ var n=Math.round((new Date(o)-new Date(i))/864e5); if(n>0) $("tsNights").value=n; } };
+      $("tsIn").addEventListener("change",syncN);
+      $("tsOut").addEventListener("change",syncN);
+      $("tsNights").addEventListener("change",function(){ var i=$("tsIn").value, n=+$("tsNights").value||0; if(i&&n>0){ var d=new Date(i+"T12:00:00"); d.setDate(d.getDate()+n); $("tsOut").value=d.toISOString().slice(0,10); } });
+      tf.addEventListener("submit",function(ev){ ev.preventDefault();
+        var q=$("tsWhere").value.trim(), g=$("tsGuests").value;
+        location.hash="#/search";
+        setTimeout(function(){ if($("sfQ")){ $("sfQ").value=q; if(+g>1) $("sfGuests").value=g; runSearch(); } },30);
+      });
+    }
   }
   if(parts[0]==="search"){
     $("sfPrice").addEventListener("input",function(){ $("sfPriceVal").textContent="up to "+btc(+this.value); });
