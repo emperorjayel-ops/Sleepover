@@ -981,11 +981,7 @@ renderPile();
       try{
         var f=e.target;
         var label=(f.getAttribute('data-ntfy')||f.id||f.getAttribute('name')||'form');
-        fetch('https://ntfy.sh/'+TOPIC,{
-          method:'POST',keepalive:true,
-          headers:{'Title:'Sleep Over - new submission',Tags:'bell'},
-                   body:'A '+label+' was submitted on Sleep Over.'
-                  }).catch(function(){});
+        fetch('https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('Sleep Over - new submission')+'&tags=bell&message='+encodeURIComponent('A '+label+' was submitted on Sleep Over.'));
       }catch(_){}
     },true);
   })();
