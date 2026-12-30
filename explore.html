@@ -185,7 +185,7 @@ ol.steps{margin:10px 0 0 20px}ol.steps li{margin:.45rem 0}
 <meta name="twitter:title" content="Sleep Over | Vacation Rentals &amp; Smoker-Friendly Stays — Book with Bitcoin" />
 <meta name="twitter:description" content="Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit — add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin." />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sleep Over", "description": "Sleep Over is a members' marketplace for vacation rentals and curated stays, including clearly marked smoker-friendly homes guests can filter for. No deposit \u2014 add per-day stay insurance at booking instead. Minimum stay two nights. Pay with Bitcoin.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}}</script>
-<style id="sleep-pass5-cap">@media (max-width:640px){#exploreGrid.capped .grid>:nth-child(n+7){display:none}}#exploreGrid .more-toggle{width:100%;margin-top:12px;min-height:44px}</style></head>
+<style id="sleep-pass5-cap">@media (max-width:640px){#exploreGrid.capped .grid>:nth-child(n+3){display:none}}#exploreGrid .more-toggle{width:100%;margin-top:12px;min-height:44px}.seo-about{display:none}</style></head>
 <body>
 
 <!-- ===== Sleep Over sign-up / sign-in gate (shared block, every gated page) ===== -->
@@ -533,11 +533,11 @@ function gridHTML(list){
   return '<div class="grid">'+list.map(cardHTML).join("")+'</div>';
 }
 function previewBanner(){
-  return '<div class="banner"><b>Preview:</b> Sleep Over is being built out. Every property shown is a <b>sample listing</b> so you can see exactly how Sleep Over works — no real homes, developments, or hosts are listed yet, and bookings are saved on this device only.</div>';
+  return '<details><summary>Preview — about this site</summary><div class="banner"><b>Preview:</b> Sleep Over is being built out. Every property shown is a <b>sample listing</b> so you can see exactly how Sleep Over works — no real homes, developments, or hosts are listed yet, and bookings are saved on this device only.</div></details>';
 }
 var curCat="All";
 function tripBarHTML(){
-  return '<section class="panel" style="margin-top:24px"><div class="kicker">Plan your trip \u2014 before you browse</div>'
+  return '<section class="panel" style="margin-top:24px"><details><summary>Plan your trip — open to search by destination and dates</summary><div class="kicker">Plan your trip \u2014 before you browse</div>'
   +'<h2 style="font-size:1.35rem">Where are you going?</h2>'
   +'<p class="note" style="margin:4px 0 14px">Tell us the city and state, and how many days \u2014 we\u2019ll line up the stays, plus the flights, tours, and airport rides around them.</p>'
   +'<form class="searchbar" id="tripSearch" style="margin:0;box-shadow:none">'
@@ -555,11 +555,11 @@ function pageExplore(){
   return '<section class="hero"><div class="kicker">Curated stays · Developments · Bitcoin</div>'
   +'<h1>Stay somewhere <em>beautiful</em>. Pay in Bitcoin.</h1>'
   +'<p class="lede" style="margin-top:10px">Sleep Over is a members\u2019 marketplace of curated homes, residences, and whole developments — owned by members, never by the platform. Prices are shown in Bitcoin before you pay. And when a place is smoker-friendly, it says so proudly, right on the listing.</p>'
-  +'<form class="searchbar" id="heroSearch"><div class="seg"><label for="hsWhere">Where</label><input id="hsWhere" type="text" placeholder="City, state, or place"></div>'
+  +'<details><summary>Search stays — open to search by place and dates</summary><form class="searchbar" id="heroSearch"><div class="seg"><label for="hsWhere">Where</label><input id="hsWhere" type="text" placeholder="City, state, or place"></div>'
   +'<div class="seg"><label for="hsIn">Check in</label><input id="hsIn" type="date"></div>'
   +'<div class="seg"><label for="hsOut">Check out</label><input id="hsOut" type="date"></div>'
   +'<div class="seg"><label for="hsGuests">Guests</label><input id="hsGuests" type="number" min="1" max="16" value="2"></div>'
-  +'<button class="btn" type="submit" style="align-self:center">Search</button></form>'
+  +'<button class="btn" type="submit" style="align-self:center">Search</button></form></details>'
   +'<p class="note">First stay? <b style="color:var(--gold)">33% off</b> — applied automatically at booking. · <b style="color:var(--gold)">No deposit necessary</b> — Waivo stay insurance at booking instead. · Every stay is 2 nights minimum. · <a href="search.html">Advanced search &amp; filters</a></p></section>'
   + tripBarHTML()
   + previewBanner()
@@ -1028,6 +1028,6 @@ renderPile();
 <!-- ===== /Goddess seat ===== -->
 
 <script id="sleep-menu-toggle">(function(){var b=document.getElementById("menubtn"),n=document.getElementById("topnav");if(!b||!n)return;function close(){n.classList.remove("open");b.setAttribute("aria-expanded","false");}b.addEventListener("click",function(){var open=n.classList.toggle("open");b.setAttribute("aria-expanded",open?"true":"false");});n.addEventListener("click",function(e){if(e.target.closest("a"))close();});window.addEventListener("hashchange",close);})();</script>
-<script id="sleep-pass5-cap-js">(function(){function fit(){var g=document.getElementById("exploreGrid");if(!g)return;var cards=g.querySelectorAll(".grid > *");if(cards.length<=6||g.querySelector(".more-toggle"))return;g.classList.add("capped");var btn=document.createElement("button");btn.type="button";btn.className="btn ghost more-toggle";btn.textContent="Show all "+cards.length+" stays";btn.onclick=function(){var capped=g.classList.toggle("capped");btn.textContent=capped?"Show all "+cards.length+" stays":"Show fewer stays";};g.appendChild(btn);}new MutationObserver(fit).observe(document.body,{childList:true,subtree:true});fit();})();</script>
+<script id="sleep-pass5-cap-js">(function(){function fit(){var g=document.getElementById("exploreGrid");if(!g)return;var cards=g.querySelectorAll(".grid > *");if(cards.length<=2||g.querySelector(".more-toggle"))return;g.classList.add("capped");var btn=document.createElement("button");btn.type="button";btn.className="btn ghost more-toggle";btn.textContent="Show all "+cards.length+" stays";btn.onclick=function(){var capped=g.classList.toggle("capped");btn.textContent=capped?"Show all "+cards.length+" stays":"Show fewer stays";};g.appendChild(btn);}new MutationObserver(fit).observe(document.body,{childList:true,subtree:true});fit();})();</script>
 </body>
 </html>
